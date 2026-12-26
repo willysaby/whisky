@@ -31,6 +31,7 @@ label{display:block;margin:14px 0 6px;color:var(--doux);font-size:14px}
 #liste.petites{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px}#liste.petites .pl{height:118px;border-radius:12px}#liste.petites .pl svg{height:62px}#liste.petites .n{font-size:14px;padding-top:6px}.petites small{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#liste.petites .e{font-size:13px;letter-spacing:1px;padding-top:6px;margin-bottom:-4px}#liste.petites .cr,#liste.liste .cr{display:none}
 #liste.liste{grid-template-columns:minmax(0,1fr);gap:0}#liste.liste .w{flex-direction:row;align-items:center;gap:12px;padding:8px 2px;border-radius:0;border-bottom:1px solid var(--trait)}#liste.liste .pl{width:48px;height:60px;border-radius:8px}#liste.liste .pl svg{height:36px}#liste.liste .n{flex:1;padding:0;order:1}#liste.liste .e{order:2;flex:none;font-size:15px;letter-spacing:1px;padding:0;margin:0}
 @media(max-width:600px){.hero{min-height:190px!important}#verre{height:190px!important}}
+#autres .bande{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px}#autres button{flex:none;width:92px;padding:0;background:none;border:2px solid transparent;border-radius:12px;overflow:hidden}#autres button.pris{border-color:var(--etoile)}#autres img{display:block;width:100%;height:112px;object-fit:contain;background:#fff;border-radius:9px}#autres small{display:block;font-size:11px;color:var(--doux);padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ajout{margin-bottom:16px}#ajout button{display:block;width:100%;min-height:54px;margin-top:10px}#plus{font-size:18px;padding:15px 24px;border-radius:30px}
 #qr svg{display:block;width:min(240px,100%);height:auto;margin:12px auto;background:#fff;border-radius:12px}
 #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);border-radius:14px;padding:4px;margin-bottom:12px}
@@ -89,6 +90,8 @@ video{width:100%;border-radius:12px;background:#000}
 <dialog id="fiche"><form id="form"><h2 id="ftitre"></h2>
 <img id="fphoto" alt="Photo de la bouteille" hidden>
 <div class="l"><button type="button" id="bphoto">Prendre une photo</button><button type="button" id="bgal">Galerie</button><button type="button" id="bphotosup" class="f" hidden>Retirer</button></div>
+<button type="button" id="bautres" style="width:100%;margin-top:8px" hidden>Voir les photos des boutiques</button>
+<div id="autres"></div>
 <label for="lien_whiskybase">Remplir depuis le lien d'une boutique</label><div class="l"><input id="lien_whiskybase" type="url" placeholder="Colle le lien ici"><button type="button" class="f" id="blien">Remplir</button></div><p class="aide" id="alien" role="status"></p>
 <p class="aide" id="avert" role="status" style="color:var(--etoile)"></p>
 <label for="nom">Nom</label><input id="nom" required maxlength="200">
@@ -186,7 +189,7 @@ function garde(w){
 function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
   $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
 function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:liste0,avis:'',photo:'',date:'',supprime:'',...pre};
-  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('alien').textContent='';$('bcode').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
+  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('alien').textContent='';$('autres').replaceChildren();$('bcode').hidden=$('bautres').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
   CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
 for(const k of['goute','avis'])$(k).onclick=e=>{const c=e.target.closest('[data-v]'),v=c&&c.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
 $('form').onsubmit=e=>{e.preventDefault();CH.forEach(c=>cur[c]=$(c).value.trim());if(!cur.nom)return $('nom').focus();
@@ -225,18 +228,29 @@ function fiche(p){const n=bidon(p.product_name)?'':p.product_name,ms=[].concat(p
 async function secours(q){for(const t of /whisk/i.test(q)?[q]:[q+' whisky',q]){
     const x=await fetch('https://search.openfoodfacts.org/search?page_size=24&langs=fr,en&fields='+CHAMPS+'&q='+encodeURIComponent(t),{signal:AbortSignal.timeout(10000)});
     if(!x.ok)throw Error();const h=(await x.json()).hits||[];if(h.length)return h}return[]}
-async function code2(c){if(!conf.code)return null;try{const p=(await api({action:'code',q:c},45000)).produit;if(!p)return null;const o=titre(p.titre);return{...o,distillerie:p.marque,photo:p.photo,degre:o.degre||p.degre||'',pays:p.pays||'',type:p.type||'',description:[p.description,o.description].filter(Boolean).join('\n')}}catch(e){return null}}
+async function code2(c){if(!conf.code)return null;try{const p=(await api({action:'code',q:c},45000)).produit;if(!p)return null;const o=titre(p.titre);return{...o,distillerie:p.marque,photo:p.photo,photos:p.photos||[],degre:o.degre||p.degre||'',pays:p.pays||'',type:p.type||'',description:[p.description,o.description].filter(Boolean).join('\n')}}catch(e){return null}}
 // Complète la fiche ouverte avec les boutiques, sans toucher à ce que tu as déjà modifié
 async function complete(f){const c=f.code_barres,moi=cur,a=$('avert');
-  if(!c||(CONNUS[c]&&CONNUS[c].photo))return;
+  if(!c)return;
   if(!conf.code){if(!f.nom)a.textContent='Bouteille inconnue. Saisis ton code secret dans les réglages pour chercher aussi dans les boutiques.';return}
-  const photo=cur.photo,nom=$('nom').value;a.textContent='Je cherche dans les boutiques… (30 secondes au plus)';
+  const photo=cur.photo,nom=$('nom').value;$('bautres').hidden=true;a.textContent='Je cherche dans les boutiques… (30 secondes au plus)';
   const g=await code2(c);if(cur!==moi||!$('fiche').open)return;
-  if(!g){a.textContent=f.nom?'Les boutiques n\'ont rien de plus. Vérifie le nom.':'Aucune des boutiques interrogées ne connaît ce code. Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';return}
+  $('bautres').hidden=false;if(!g){a.textContent=f.nom?'Les boutiques n\'ont rien de plus. Vérifie le nom.':'Aucune des boutiques interrogées ne connaît ce code. Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';return}
   if(g.nom&&$('nom').value==nom&&(!nom||!f.distillerie))$('nom').value=g.nom;
   for(const k of CH)if(g[k]&&!$(k).value.trim())$(k).value=g[k];
   if(g.photo&&cur.photo==photo){cur.photo=g.photo;choix()}
+  photosDe(g.photos,photo);
   a.textContent='Complété par une boutique. Vérifie avant d\'enregistrer.'}
+// Bande de photos : celle de départ, puis celles des boutiques
+function photosDe(l,depart){const t=[...(depart?[{url:depart,site:'actuelle'}]:[]),...(l||[])].filter((p,i,x)=>x.findIndex(y=>y.url==p.url)==i);
+  if(t.length<2){$('autres').replaceChildren();return t.length}
+  const n=el('p','aide','Choisis la photo :'),d=el('div','bande');
+  t.forEach(p=>{const b=el('button',cur.photo==p.url?'pris':''),i=el('img');b.type='button';i.src=p.url;i.alt='Photo de '+p.site;i.onerror=()=>b.remove();b.append(i,el('small','',p.site));
+    b.onclick=()=>{cur.photo=p.url;choix();for(const x of d.children)x.className=x==b?'pris':''};d.append(b)});
+  $('autres').replaceChildren(n,d);return t.length}
+$('bautres').onclick=async()=>{const c=$('code_barres').value.trim(),moi=cur,b=$('bautres');if(!c)return;if(!conf.code){$('avert').textContent='Relie d\'abord cet appareil avec ton code secret (réglages).';return}
+  b.disabled=true;b.textContent='Recherche… (30 secondes au plus)';const g=await code2(c);b.disabled=false;b.textContent='Voir les photos des boutiques';if(cur!==moi)return;
+  if(!g||photosDe(g.photos,cur.photo)<2)$('autres').replaceChildren(el('p','aide','Aucune autre photo trouvée dans les boutiques.'))};
 let tour=0;
 async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$('info').textContent='Écris au moins deux lettres.';return}
   web=[];dessine();$('info').textContent='Recherche de « '+q+' »…';let r;
@@ -265,7 +279,7 @@ $('bscan').onclick=async()=>{
     const f=flux;while(flux===f){const r=await det.detect($('cam')).catch(()=>[]);if(flux!==f)return;if(r.length){stop();parCode(r[0].rawValue);return}await new Promise(x=>setTimeout(x,200))}
   }catch(e){stop();$('info').textContent="Appareil photo inaccessible : vérifie l'autorisation du navigateur."}};
 
-$('code_barres').oninput=e=>$('bcode').hidden=!e.target.value.trim();
+$('code_barres').oninput=e=>$('bcode').hidden=$('bautres').hidden=!e.target.value.trim();
 $('bcode').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent($('code_barres').value.trim()+' whisky'),'_blank','noopener');
 // Lien d'une boutique : photo, nom, description lus par l'Apps Script
 const lien=t=>(String(t||'').match(/https?:\/\/\S+/)||[''])[0];
