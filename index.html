@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#1b1c1e">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1d1a18">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Mes whiskys</title>
+<title>Les whiskys de Willy</title>
 <style>
-:root{color-scheme:dark;--fond:#1b1c1e;--carte:#26282b;--haut:#303337;--texte:#f1f1ef;--doux:#a9adb2;--trait:#3b3e43;--accent:#f1f1ef;--sur:#1b1c1e;--etoile:#e09a5b}
+:root{color-scheme:dark;--fond:#1d1a18;--carte:#292522;--haut:#38322d;--texte:#f5f0ea;--doux:#b8aca1;--trait:#453d37;--accent:#f1f1ef;--sur:#1d1a18;--etoile:#e09a5b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 Inter,Roboto,system-ui,sans-serif;padding-bottom:104px}
 .in{max-width:960px;margin:auto;padding:0 16px}
@@ -16,11 +16,19 @@ button.p{background:var(--accent);color:var(--sur);font-weight:600}
 input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--trait);border-radius:12px;background:var(--fond)}
 ::placeholder{color:var(--doux);opacity:1}
 label{display:block;margin:14px 0 6px;color:var(--doux);font-size:14px}
-header{padding-top:20px}header .t{display:flex;align-items:center}
-#breg{background:none;padding:10px;width:44px;margin-right:-10px}#breg svg{display:block;width:24px}
-#etat{font-size:14px;color:var(--doux);margin:2px 0 16px}
+@font-face{font-family:Etiquette;src:url(data:font/woff2;base64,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) format('woff2')}
+.hero h1{font:400 clamp(34px,9.6vw,50px)/1.02 Etiquette,cursive;letter-spacing:0;color:#ffe6c9;text-shadow:0 2px 14px #0009}.hero h1 span{display:block;padding-left:.35em}
+.hero{position:relative;overflow:hidden;background:#2b1d15;min-height:240px;display:flex;border-radius:0 0 24px 24px;margin-bottom:16px}
+.hero>.in{position:relative;margin-block:0;width:100%;display:flex;flex-direction:column;justify-content:flex-start;padding-top:26px;padding-bottom:18px}
+#verre{position:absolute;right:max(0px,50% - 480px);bottom:0;height:240px;aspect-ratio:360/250;-webkit-mask-image:linear-gradient(90deg,#0000,#000 45%);mask-image:linear-gradient(90deg,#0000,#000 45%)}
+@media(min-width:960px){#verre{-webkit-mask-image:linear-gradient(90deg,#0000,#000 45%,#000 85%,#0000);mask-image:linear-gradient(90deg,#0000,#000 45%,#000 85%,#0000)}}
+.hero .t{display:flex;align-items:flex-start}
+#breg{background:#1d1a18a8;padding:10px;width:44px;border-radius:50%}#breg svg{display:block;width:24px}
+#etat{display:block;width:100%;text-align:left;background:none;font-size:14px;color:var(--doux);padding:4px 0;margin:4px 0 0}#etat.al{background:#4a2c17;color:#ffdcb8;padding:10px 14px;margin:12px 0 0}
+.w .pl{position:relative}.w .cr{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#1d1a18c9;color:#fff;display:grid;place-items:center}.w .pl .cr svg{height:16px}
+#zp{position:relative;cursor:pointer}#qr svg{display:block;width:min(240px,100%);height:auto;margin:12px auto;background:#fff;border-radius:12px}
 #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);border-radius:14px;padding:4px;margin-bottom:12px}
-#tabs button{background:none;color:var(--doux);padding:8px 2px;font-weight:500;border-radius:10px}#tabs b{font-weight:500;margin-left:6px;opacity:.7}
+#tabs button{background:none;color:var(--doux);padding:8px 0;white-space:nowrap;font-weight:500;border-radius:10px}#tabs b{font-weight:500;margin-left:6px;opacity:.7}
 #tabs [aria-pressed=true]{background:var(--haut);color:var(--texte)}
 #fq{display:flex;gap:8px}#q{flex:1;background:var(--carte);border-color:transparent}#fq button{background:var(--accent);color:var(--sur);font-weight:600}
 #filtres{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}#filtres button{background:none;border:1px solid var(--trait);border-radius:22px;padding:6px 12px;font-size:15px}
@@ -41,10 +49,30 @@ video{width:100%;border-radius:12px;background:#000}
 .vide{grid-column:1/-1;text-align:center;color:var(--doux);padding:40px 12px}.vide button{display:block;margin:16px auto 0}
 .bas{margin-top:18px}.aide{font-size:14px;color:var(--doux);margin:8px 0 0}
 </style></head><body>
-<header><div class="in"><div class="t"><h1>Mes whiskys</h1><button id="breg" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
-<div id="etat" role="status"></div>
-<div id="tabs"></div>
-<form id="fq"><input id="q" type="search" enterkeyhint="search" aria-label="Chercher"><button id="bq">Chercher</button></form></div></header>
+<header><div class="hero"><svg id="verre" viewBox="0 0 360 250" aria-hidden="true"><defs>
+<radialGradient id="lu" cx=".68" cy=".5" r=".6"><stop offset="0" stop-color="#e08a3e" stop-opacity=".7"/><stop offset=".45" stop-color="#8a4a20" stop-opacity=".4"/><stop offset="1" stop-color="#8a4a20" stop-opacity="0"/></radialGradient>
+<linearGradient id="wh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f7b960"/><stop offset=".5" stop-color="#da7a22"/><stop offset="1" stop-color="#8d3d0c"/></linearGradient>
+<linearGradient id="bo" x1="0" x2="1"><stop offset="0" stop-color="#3a1807"/><stop offset=".1" stop-color="#8f4312"/><stop offset=".3" stop-color="#e2872f"/><stop offset=".55" stop-color="#c2661c"/><stop offset=".85" stop-color="#7a340c"/><stop offset="1" stop-color="#2c1105"/></linearGradient>
+<linearGradient id="ve" x1="0" x2="1"><stop offset="0" stop-color="#5b3a25"/><stop offset=".3" stop-color="#a87a55"/><stop offset=".6" stop-color="#6b452c"/><stop offset="1" stop-color="#33200f"/></linearGradient>
+<linearGradient id="li" x1="0" x2="1"><stop offset="0" stop-color="#6e4a2c"/><stop offset=".35" stop-color="#d5ab78"/><stop offset="1" stop-color="#6b4526"/></linearGradient>
+<linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#6d3512"/><stop offset=".3" stop-color="#ffcf9c"/><stop offset=".5" stop-color="#c97b3d"/><stop offset="1" stop-color="#5a2a0d"/></linearGradient>
+<linearGradient id="et" x1="0" x2="1"><stop offset="0" stop-color="#b8a582"/><stop offset=".25" stop-color="#f3e8d0"/><stop offset=".7" stop-color="#e6d6b7"/><stop offset="1" stop-color="#94805d"/></linearGradient>
+<linearGradient id="ta" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4d3021"/><stop offset="1" stop-color="#211611"/></linearGradient>
+<clipPath id="cb"><path d="M253 52V76C253 91 216 90 216 118V206Q216 217 227 217H313Q324 217 324 206V118C324 90 287 91 287 76V52Z"/></clipPath>
+<clipPath id="cv"><path d="M128 138h82l-6 76q-1 7-8 7h-54q-7 0-8-7z"/></clipPath></defs>
+<rect width="360" height="250" fill="url(#lu)"/><rect y="207" width="360" height="43" fill="url(#ta)"/><path d="M0 207h360" stroke="#a8683a" stroke-opacity=".6"/>
+<ellipse cx="272" cy="218" rx="68" ry="6" fill="#0f0906" opacity=".6"/>
+<g clip-path="url(#cb)"><rect x="210" y="50" width="120" height="170" fill="url(#ve)"/><path d="M210 88Q270 95 330 88V206H210Z" fill="url(#bo)"/><ellipse cx="270" cy="88" rx="34" ry="3" fill="#ffc27a" opacity=".75"/><path d="M216 206H324V218H216Z" fill="#f2b579" opacity=".28"/><path d="M216 206H324" stroke="#ffd9a6" stroke-opacity=".6"/>
+<path d="M224 122C224 102 250 96 257 82V54H262V84C257 101 232 105 232 124V202H224Z" fill="#fff" opacity=".3"/><path d="M316 120C314 104 296 98 288 88L293 87C304 95 321 100 321 120V204H316Z" fill="#ffd9a6" opacity=".25"/></g>
+<path d="M253 52V76C253 91 216 90 216 118V206Q216 217 227 217H313Q324 217 324 206V118C324 90 287 91 287 76V52" fill="none" stroke="#ffd9a6" stroke-opacity=".28"/>
+<rect x="249" y="45" width="42" height="13" rx="3" fill="url(#cu)"/><path d="M249 49H291M249 54H291" stroke="#4a210c" stroke-opacity=".5"/><rect x="255" y="35" width="30" height="11" fill="url(#li)"/><rect x="246" y="15" width="48" height="21" rx="5" fill="url(#cu)"/><path d="M250 20H290" stroke="#fff" stroke-opacity=".35"/>
+<rect x="216" y="126" width="108" height="66" fill="url(#et)"/><path d="M216 129.500H324M216 188.500H324" stroke="#9a5522" stroke-width="1.6"/><path d="M216 132.500H324M216 185.500H324" stroke="#9a5522" stroke-width=".6"/>
+<text x="270" y="163" font-family="Etiquette,cursive" font-size="29" text-anchor="middle" fill="#3a1807">Willy</text><g fill="#b0602a"><path id="s1" d="M270 169l1.800 3.700 4 .5-2.900 2.800.7 4-3.600-1.900-3.600 1.900.7-4-2.900-2.800 4-.5z"/><use href="#s1" x="-14"/><use href="#s1" x="14"/></g><path d="M230 175H248M292 175H310" stroke="#9a5522" stroke-width=".8"/>
+<ellipse cx="170" cy="222" rx="54" ry="5" fill="#0f0906" opacity=".6"/><path d="M126 225q44 13 98 5l-20 9q-46 5-78-6z" fill="#e0862f" opacity=".22"/>
+<g clip-path="url(#cv)"><rect x="120" y="134" width="96" height="92" fill="#fff" opacity=".08"/><rect x="120" y="170" width="96" height="46" fill="url(#wh)"/><path d="M120 170h96" stroke="#ffe0b0" stroke-opacity=".8"/><path d="M143 160l27-8 9 25-28 9z" fill="#fff1dc" opacity=".5"/><path d="M143 160l27-8 3 7-27 9z" fill="#fff" opacity=".6"/><path d="M175 167l22 5-5 24-23-6z" fill="#ffe3bd" opacity=".38"/><path d="M120 212h96v12h-96z" fill="#fff" opacity=".22"/><path d="M198 134h8l-7 88h-8z" fill="#3a1503" opacity=".3"/></g>
+<path d="M127 135h84l-7 78q-1 8-9 8h-52q-8 0-9-8z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M135 144l5 60" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" stroke-linecap="round"/></svg><div class="in"><div class="t"><h1>Les whiskys <span>de Willy</span></h1><button id="breg" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div></div>
+<div class="in"><div id="tabs"></div>
+<form id="fq"><input id="q" type="search" enterkeyhint="search" aria-label="Chercher"><button id="bq">Chercher</button></form><button id="etat" role="status"></button></div></header>
 <main class="in"><div id="filtres"></div>
 <div id="zweb" hidden><button id="bscan" class="bas" style="width:100%">Scanner un code-barres</button><p class="aide" id="info" role="status"></p></div>
 <div id="liste"></div></main>
@@ -52,17 +80,18 @@ video{width:100%;border-radius:12px;background:#000}
 
 <dialog id="fiche"><form id="form"><h2 id="ftitre"></h2>
 <img id="fphoto" alt="Photo de la bouteille" hidden>
+<div class="l"><button type="button" id="bphoto">Ajouter une photo</button><button type="button" id="bphotosup" class="f" hidden>Retirer</button></div>
+<p class="aide" id="avert" role="status" style="color:var(--etoile)"></p>
 <label for="nom">Nom</label><input id="nom" required maxlength="200">
 <label>Ma liste</label><div class="l" id="goute"><button type="button" data-v="oui">Goûté</button><button type="button" data-v="non">Je voudrais</button></div>
 <div id="zavis"><label>Ma note</label><div class="l" id="avis"><button type="button" data-v="1"><b>★</b>Ne pas reprendre</button><button type="button" data-v="2"><b>★★</b>Correct, pas à mon goût</button><button type="button" data-v="3"><b>★★★</b>J'adore</button></div></div>
 <label for="commentaire">Mon commentaire</label><textarea id="commentaire" rows="2" maxlength="2000" placeholder="Tourbé, fruité, bu chez…"></textarea>
-<div class="l bas"><button type="button" id="bphoto">Prendre une photo</button><button type="button" id="bphotosup" hidden>Retirer</button></div>
 <input id="fichier" type="file" accept="image/*" hidden>
 <div class="l"><div><label for="distillerie">Distillerie / marque</label><input id="distillerie"></div><div><label for="pays">Pays / région</label><input id="pays"></div></div>
 <div class="l"><div><label for="type">Type</label><input id="type" list="types"></div><div><label for="age">Âge</label><input id="age" inputmode="numeric"></div><div><label for="degre">Degré</label><input id="degre" inputmode="decimal"></div></div>
 <datalist id="types"><option>Single malt<option>Blended<option>Bourbon<option>Rye<option>Single grain</datalist>
 <label for="description">Description</label><textarea id="description" rows="4" maxlength="5000" placeholder="Infos de l'étiquette : fût, lot, volume, mise en bouteille…"></textarea>
-<label for="code_barres">Code-barres</label><input id="code_barres" inputmode="numeric">
+<label for="code_barres">Code-barres</label><div class="l"><input id="code_barres" inputmode="numeric"><button type="button" class="f" id="bcode">Chercher sur le web</button></div>
 <label for="lien_whiskybase">Lien Whiskybase</label><div class="l"><input id="lien_whiskybase" type="url" placeholder="Colle le lien ici"><button type="button" class="f" id="bwb">Ouvrir</button></div>
 <p class="aide">« Ouvrir » lance la recherche du nom sur Whiskybase. Colle ensuite le lien de la fiche : le nom se remplit s'il est vide.</p>
 <div class="l bas"><button type="button" data-ferme>Annuler</button><button class="p">Enregistrer</button></div>
@@ -74,6 +103,7 @@ video{width:100%;border-radius:12px;background:#000}
 <label for="url">Adresse de l'Apps Script (finit par /exec)</label><input id="url" type="url">
 <label for="code">Code secret (celui de Code.gs)</label><input id="code" type="password" autocomplete="off">
 <p class="aide" id="rinfo" role="status"></p>
+<button type="button" id="bqr" style="width:100%;margin-top:14px" hidden>Relier mon téléphone avec un QR code</button><div id="qr"></div>
 <div class="l bas"><button type="button" data-ferme>Fermer</button><button class="p">Enregistrer et tester</button></div></form></dialog>
 <script>
 const $=i=>document.getElementById(i);
@@ -88,9 +118,11 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const vivants=()=>items.filter(w=>w.supprime!='oui');
 
+const CRAYON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>';
 const BOUT='<svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M9 3h6v5H9zM9.5 8v6c0 4-5 4-5 9v20a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V23c0-5-5-5-5-9V8M4.5 27h15v11h-15"/></svg>';
 function carte(w,note,clic){const b=el('button','w'),pl=el('span','pl');
-  if(/^(data:image\/|https:\/\/)/.test(w.photo||'')){const i=el('img');i.src=w.photo;i.alt='';i.loading='lazy';i.onerror=()=>pl.innerHTML=BOUT;pl.append(i)}else pl.innerHTML=BOUT;
+  if(/^(data:image\/|https:\/\/)/.test(w.photo||'')){const i=el('img');i.src=w.photo;i.alt='';i.loading='lazy';i.onerror=()=>i.outerHTML=BOUT;pl.append(i)}else pl.innerHTML=BOUT;
+  if(note!=null||tab=='non'){const c=el('span','cr');c.innerHTML=CRAYON;pl.append(c);b.setAttribute('aria-label','Modifier '+w.nom)};
   const n=el('span','n',w.nom);n.append(el('small','',[w.distillerie,w.pays,w.age&&w.age+' ans',w.volume].filter(Boolean).join(' · ')));
   b.append(pl);if(note!=null){const e=el('span','e','★'.repeat(note));if(note)e.setAttribute('aria-label',note+' étoile(s) sur 3');b.append(e)}b.append(n);b.onclick=clic;return b}
 function vide(t,btn,f){const p=el('p','vide',t);if(btn){const b=el('button','p',btn);b.onclick=f;p.append(b)}return p}
@@ -106,7 +138,11 @@ function dessine(){
   $('liste').replaceChildren(...l.map(w=>carte(w,tab=='oui'?note(w):null,()=>ouvre(w))));
   if(!l.length)$('liste').append(q?vide('« '+q+' » n\'est pas dans cette liste.','Chercher sur internet',()=>{tab='web';dessine();parNom()}):vide(filtre&&tab=='oui'?'Aucun whisky avec cette note.':'Rien ici pour le moment.','Trouver un whisky',()=>{tab='web';dessine();$('q').focus()}));
 }
-function etat(t){$('etat').textContent=t||(!conf.url?'Gardé sur ce téléphone seulement. Relie ton Google Sheet dans les réglages, en haut à droite.':attente.length?attente.length+' modification(s) à envoyer':'À jour avec le Google Sheet')}
+let vu='';
+function etat(t){const e=$('etat'),non=!conf.url;e.classList.toggle('al',non||!!t&&t!=ENC);
+  e.textContent=non?"Cet appareil n'est pas relié au Google Sheet. Appuie ici pour le relier.":t||(attente.length?attente.length+' modification(s) à envoyer':'À jour avec le Google Sheet'+(vu?' à '+vu:'')+' · Actualiser')}
+const ENC='Synchronisation…';
+$('etat').onclick=()=>conf.url?sync():$('breg').click();
 
 async function api(o,ms=10000){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
@@ -117,13 +153,13 @@ async function api(o,ms=10000){
   finally{clearTimeout(t)}
 }
 async function sync(){
-  if(!conf.url||encours)return;encours=true;etat('Synchronisation…');let err='';
+  if(!conf.url||encours)return;encours=true;etat(ENC);let err='';
   try{const env=items.filter(w=>attente.includes(w.id)),v=Object.fromEntries(env.map(w=>[w.id,String(w.maj)]));
     const j=await api({action:'sync',items:env});
     attente=attente.filter(id=>{const w=items.find(x=>x.id==id);return w&&String(w.maj)!==v[id]});
     const m=new Map(j.items.map(w=>[w.id,w]));
     items.forEach(w=>{if(attente.includes(w.id))m.set(w.id,w)});
-    items=[...m.values()];ecrire('items',items);ecrire('attente',attente);dessine();
+    items=[...m.values()];ecrire('items',items);ecrire('attente',attente);dessine();vu=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   }catch(e){err=e.message}
   encours=false;etat(err&&err+(attente.length?' · '+attente.length+' modification(s) à envoyer':''));
   if(!err&&attente.length)sync();return err;
@@ -134,11 +170,11 @@ function garde(w){
   if(!attente.includes(w.id))attente.push(w.id);ecrire('attente',attente);dessine();etat();sync();return true;
 }
 function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
-  $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
+  $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;$('bphoto').textContent=cur.photo?'Changer la photo':'Ajouter une photo';if(cur.photo)$('fphoto').src=cur.photo}
 function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:tab=='non'?'non':'oui',avis:'',photo:'',date:'',supprime:'',...pre};
-  $('ftitre').textContent=w?'Modifier':'Nouveau whisky';$('bsup').hidden=!w;
+  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('bcode').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
   CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
-for(const k of['goute','avis'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
+for(const k of['goute','avis'])$(k).onclick=e=>{const c=e.target.closest('[data-v]'),v=c&&c.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
 $('form').onsubmit=e=>{e.preventDefault();CH.forEach(c=>cur[c]=$(c).value.trim());if(!cur.nom)return $('nom').focus();
   if(cur.goute!='oui'){cur.avis='';cur.date='';}else if(!cur.date)cur.date=new Date().toLocaleDateString('fr-FR');
   delete cur.volume;if(garde(cur)){tab=cur.goute=='oui'?'oui':'non';filtre=0;$('q').value='';dessine();$('fiche').close()}};
@@ -154,27 +190,36 @@ $('fichier').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 
 // Open Food Facts (base libre) : nom, marque, photo
 const OFF='https://world.openfoodfacts.org/',CHAMPS='code,product_name,brands,quantity,image_front_url,categories_tags';
+// Fiches vides ou fausses dans la base, complétées ici
+const CONNUS={'4901903064099':{nom:'Togouchi Kiwami',distillerie:'Togouchi',pays:'Japon',type:'Blended',degre:'40',description:'Volume : 70 cl'}};
+const bidon=n=>!n||n.trim().length<2||/^(chargement|loading|unknown|inconnu|sans nom|test|produit|product)\b/i.test(n.trim());
 const deja=c=>c&&vivants().find(w=>w.code_barres==c);
-function fiche(p){const n=p.product_name||'',ms=(p.brands||'').split(',').map(x=>x.trim()).filter(Boolean),m=ms.find(x=>norm(n).includes(norm(x)))||ms[ms.length-1]||'',vol=/\d\s*(ml|cl|l)\b/i.test(p.quantity||'')?p.quantity:'',a=n.match(/(\d{1,2})\s*(ans|years?|yo\b)/i),c=(p.categories_tags||[]).join(' ');
-  return{nom:m&&!norm(n).includes(norm(m).split(' ')[0])?m+' '+n:n,distillerie:m,age:a?a[1]:'',type:/single-malt/.test(c)?'Single malt':/bourbon/.test(c)?'Bourbon':/blended/.test(c)?'Blended':'',
-    volume:vol,description:vol?'Volume : '+vol:'',code_barres:String(p.code||''),photo:/^https:\/\//.test(p.image_front_url||'')?p.image_front_url:''}}
+function fiche(p){const n=bidon(p.product_name)?'':p.product_name,ms=[].concat(p.brands||'').join(',').split(',').map(x=>x.trim().replace(/^[a-z]{2}:/,'')).filter(Boolean),m=ms.find(x=>norm(n).includes(norm(x)))||(n?ms[ms.length-1]:ms[0])||'',vol=/\d\s*(ml|cl|l)\b/i.test(p.quantity||'')?p.quantity:'',a=n.match(/(\d{1,2})\s*(ans|years?|yo\b)/i),c=(p.categories_tags||[]).join(' ');
+  const o={nom:m&&!norm(n).includes(norm(m).split(' ')[0])?(m+' '+n).trim():n,distillerie:m,age:a?a[1]:'',type:/single-malt/.test(c)?'Single malt':/bourbon/.test(c)?'Bourbon':/blended/.test(c)?'Blended':'',
+    volume:vol,description:vol?'Volume : '+vol:'',code_barres:String(p.code||''),photo:/^https:\/\//.test(p.image_front_url||'')?p.image_front_url:''},k=CONNUS[o.code_barres];
+  return k?{...o,...k}:o}
+// Deuxième moteur de recherche de la même base, si le premier refuse
+async function secours(q){for(const t of /whisk/i.test(q)?[q]:[q+' whisky',q]){
+    const x=await fetch('https://search.openfoodfacts.org/search?page_size=24&langs=fr,en&fields='+CHAMPS+'&q='+encodeURIComponent(t),{signal:AbortSignal.timeout(10000)});
+    if(!x.ok)throw Error();const h=(await x.json()).hits||[];if(h.length)return h}return[]}
 let tour=0;
 async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$('info').textContent='Écris au moins deux lettres.';return}
   web=[];dessine();$('info').textContent='Recherche de « '+q+' »…';let r;
   try{
     try{const x=await fetch(OFF+'cgi/search.pl?action=process&json=1&page_size=24&tagtype_0=categories&tag_contains_0=contains&tag_0=whisky&fields='+CHAMPS+'&search_terms='+encodeURIComponent(q),{signal:AbortSignal.timeout(12000)});
       if(!x.ok)throw Error();r=(await x.json()).products||[]}
-    catch(e){if(!conf.url)throw Error('La base ne répond pas. Réessaie dans un moment.');r=(await api({action:'cherche',q},20000)).resultats}
-    if(moi!=tour)return;web=r.filter(p=>p.product_name);
+    catch(e){try{r=await secours(q)}catch(e2){if(!conf.url)throw Error('La base ne répond pas. Réessaie dans un moment.');r=(await api({action:'cherche',q},20000)).resultats}}
+    if(moi!=tour)return;web=r.filter(p=>!bidon(p.product_name)||CONNUS[p.code]);
     $('info').textContent=web.length?web.length+' trouvé(s). Touche une bouteille pour l\'ajouter.':'Rien trouvé pour « '+q+' ». Essaie juste la marque, ou « À la main ».';dessine()
   }catch(e){if(moi==tour)$('info').textContent=e.message}}
 $('fq').onsubmit=e=>{e.preventDefault();$('q').blur();if(tab=='web')parNom()};
 async function parCode(c){const d=deja(c),moi=++tour;if(d)return ouvre(d);
   $('info').textContent='Recherche du code '+c+'…';
   try{const r=await fetch(OFF+'api/v2/product/'+encodeURIComponent(c)+'.json?fields='+CHAMPS,{signal:AbortSignal.timeout(10000)}),j=r.status==404?{}:await r.json();if(moi!=tour)return;
-    if(j.product&&j.product.product_name){$('info').textContent='';ouvre(null,fiche({...j.product,code:c}))}
-    else{$('info').textContent='Bouteille inconnue de la base : saisis le nom, le code est gardé.';ouvre(null,{code_barres:c})}}
-  catch(e){if(moi==tour){$('info').textContent='Base injoignable : saisis le nom, le code est gardé.';ouvre(null,{code_barres:c})}}}
+    $('info').textContent='';const f=fiche({...j.product,code:c});
+    if(!f.nom)f.avert=(f.photo?'La base a la photo mais pas le nom.':'Bouteille inconnue de la base.')+' Saisis-le, ou appuie sur « Chercher sur le web » plus bas.';
+    ouvre(null,f)}
+  catch(e){if(moi==tour){$('info').textContent='';ouvre(null,{...CONNUS[c],code_barres:c,avert:'Base injoignable. Le code est gardé, complète le reste.'})}}}
 
 // Scanner
 function stop(){flux&&flux.getTracks().forEach(t=>t.stop());flux=null;if($('scan').open)$('scan').close()}
@@ -188,19 +233,33 @@ $('bscan').onclick=async()=>{
 
 // Whiskybase : lien seulement, aucune lecture automatique du site
 const wb=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/(^|\.)whiskybase\.com$/.test(x.hostname)?x:null}catch(e){return null}};
+$('code_barres').oninput=e=>$('bcode').hidden=!e.target.value.trim();
+$('bcode').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent($('code_barres').value.trim()+' whisky'),'_blank','noopener');
 $('bwb').onclick=()=>{const u=wb($('lien_whiskybase').value.trim());window.open(u?u.href:'https://www.whiskybase.com/search?q='+encodeURIComponent($('nom').value.trim()),'_blank','noopener')};
 $('lien_whiskybase').oninput=e=>{const u=wb(e.target.value.trim()),m=u&&u.pathname.match(/\/whisky\/\d+\/([^/]+)/);
   if(m&&!$('nom').value.trim())$('nom').value=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase())};
 
 $('plus').onclick=()=>ouvre();$('q').oninput=dessine;
-$('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('reg').showModal()};
+$('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('qr').replaceChildren();$('bqr').hidden=!conf.url;$('reg').showModal()};
 $('fr').onsubmit=async e=>{e.preventDefault();const n={url:$('url').value.trim(),code:$('code').value.trim()};
   if(n.url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)){$('rinfo').textContent="L'adresse doit commencer par https://script.google.com/ et finir par /exec.";return}
   if(n.url!=conf.url){attente=items.map(w=>w.id);ecrire('attente',attente)}
   conf=n;ecrire('conf',conf);if(!conf.url){etat();$('reg').close();return}
-  $('rinfo').textContent='Test en cours…';const err=await sync();$('rinfo').textContent=err||'Liaison réussie.'};
+  $('rinfo').textContent='Test en cours…';const err=await sync();$('rinfo').textContent=err||'Liaison réussie.';$('bqr').hidden=!!err};
+// Le QR code contient l'adresse et le code secret : ils passent après le # et ne sont donc envoyés à aucun serveur
+$('bqr').onclick=async()=>{try{if(!window.qrcode)await new Promise((ok,ko)=>{const x=el('script');x.src='qrcode.js';x.onload=ok;x.onerror=ko;document.head.append(x)});
+    const q=qrcode(0,'M');q.addData(location.origin+location.pathname+'#relier='+encodeURIComponent(JSON.stringify(conf)));q.make();
+    $('qr').innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});$('qr').append(el('p','aide',"Vise-le avec l'appareil photo du téléphone et ouvre le lien dans Chrome. Ne le montre à personne : il contient ton code secret."))}
+  catch(e){$('rinfo').textContent='QR code impossible à afficher. Saisis les réglages à la main sur le téléphone.'}};
+function relier(){if(!location.hash.startsWith('#relier='))return;let n;try{n=JSON.parse(decodeURIComponent(location.hash.slice(8)))}catch(e){}
+  history.replaceState(null,'',location.pathname);
+  if(!n||!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)||typeof n.code!='string')return;
+  if(n.url==conf.url&&n.code==conf.code)return;
+  if(confirm("Relier cet appareil à ton Google Sheet ? Accepte seulement si tu viens de scanner ton propre QR code.")){if(n.url!=conf.url){attente=items.map(w=>w.id);ecrire('attente',attente)}conf={url:n.url,code:n.code};ecrire('conf',conf)}}
+addEventListener('hashchange',()=>{relier();sync()});
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
-dessine();etat();sync();
+for(const w of vivants()){const k=CONNUS[w.code_barres];if(k&&bidon(w.nom)){for(const c in k)if(c=='nom'||!w[c]||bidon(w[c]))w[c]=k[c];w.maj=String(Date.now());if(!attente.includes(w.id))attente.push(w.id);ecrire('items',items);ecrire('attente',attente)}}
+relier();dessine();etat();sync();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script></body></html>
