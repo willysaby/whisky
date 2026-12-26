@@ -26,7 +26,12 @@ label{display:block;margin:14px 0 6px;color:var(--doux);font-size:14px}
 #breg{background:#1d1a18a8;padding:10px;width:44px;border-radius:50%}#breg svg{display:block;width:24px}
 #etat{display:block;width:100%;text-align:left;background:none;font-size:14px;color:var(--doux);padding:4px 0;margin:4px 0 0}#etat.al{background:#4a2c17;color:#ffdcb8;padding:10px 14px;margin:12px 0 0}
 .w .pl{position:relative}.w .cr{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#1d1a18c9;color:#fff;display:grid;place-items:center}.w .pl .cr svg{height:16px}
-#zp{position:relative;cursor:pointer}#ajout{margin-bottom:16px}#ajout button{display:block;width:100%;min-height:54px;margin-top:10px}#plus{font-size:18px;padding:15px 24px;border-radius:30px}
+#zp{position:relative;cursor:pointer}#barre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}#barre #etat{flex:1 1 180px;width:auto;margin:0}#barre #etat.al{flex-basis:100%}
+#vues{display:flex;margin-left:auto;background:var(--carte);border-radius:12px;padding:3px}#vues button{background:none;color:var(--doux);padding:9px;width:44px;height:44px;border-radius:9px}#vues [aria-pressed=true]{background:var(--haut);color:var(--texte)}#vues svg{display:block;width:26px}
+#liste.petites{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px}#liste.petites .pl{height:118px;border-radius:12px}#liste.petites .pl svg{height:62px}#liste.petites .n{font-size:14px;padding-top:6px}.petites small{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#liste.petites .e{font-size:13px;letter-spacing:1px;padding-top:6px;margin-bottom:-4px}#liste.petites .cr,#liste.liste .cr{display:none}
+#liste.liste{grid-template-columns:minmax(0,1fr);gap:0}#liste.liste .w{flex-direction:row;align-items:center;gap:12px;padding:8px 2px;border-radius:0;border-bottom:1px solid var(--trait)}#liste.liste .pl{width:48px;height:60px;border-radius:8px}#liste.liste .pl svg{height:36px}#liste.liste .n{flex:1;padding:0;order:1}#liste.liste .e{order:2;flex:none;font-size:15px;letter-spacing:1px;padding:0;margin:0}
+@media(max-width:600px){.hero{min-height:190px!important}#verre{height:190px!important}}
+#ajout{margin-bottom:16px}#ajout button{display:block;width:100%;min-height:54px;margin-top:10px}#plus{font-size:18px;padding:15px 24px;border-radius:30px}
 #qr svg{display:block;width:min(240px,100%);height:auto;margin:12px auto;background:#fff;border-radius:12px}
 #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);border-radius:14px;padding:4px;margin-bottom:12px}
 #tabs button{background:none;color:var(--doux);padding:8px 0;white-space:nowrap;font-weight:500;border-radius:10px}#tabs b{font-weight:500;margin-left:6px;opacity:.7}
@@ -73,7 +78,7 @@ video{width:100%;border-radius:12px;background:#000}
 <g clip-path="url(#cv)"><rect x="120" y="134" width="96" height="92" fill="#fff" opacity=".08"/><rect x="120" y="170" width="96" height="46" fill="url(#wh)"/><path d="M120 170h96" stroke="#ffe0b0" stroke-opacity=".8"/><path d="M143 160l27-8 9 25-28 9z" fill="#fff1dc" opacity=".5"/><path d="M143 160l27-8 3 7-27 9z" fill="#fff" opacity=".6"/><path d="M175 167l22 5-5 24-23-6z" fill="#ffe3bd" opacity=".38"/><path d="M120 212h96v12h-96z" fill="#fff" opacity=".22"/><path d="M198 134h8l-7 88h-8z" fill="#3a1503" opacity=".3"/></g>
 <path d="M127 135h84l-7 78q-1 8-9 8h-52q-8 0-9-8z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M135 144l5 60" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" stroke-linecap="round"/></svg><div class="in"><div class="t"><h1>Les whiskys <span>de Willy</span></h1><button id="breg" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div></div>
 <div class="in"><div id="tabs"></div>
-<form id="fq"><input id="q" type="search" enterkeyhint="search" aria-label="Chercher"><button id="bq">Chercher</button></form><button id="etat" role="status"></button></div></header>
+<form id="fq"><input id="q" type="search" enterkeyhint="search" aria-label="Chercher"><button id="bq">Chercher</button></form><div id="barre"><button id="etat" role="status"></button><div id="vues" role="group" aria-label="Affichage"></div></div></div></header>
 <main class="in"><div id="filtres"></div>
 <div id="zweb" hidden><button id="bscan" class="bas" style="width:100%">Scanner un code-barres</button><p class="aide" id="info" role="status"></p></div>
 <div id="liste"></div></main>
@@ -114,7 +119,7 @@ const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('whisky_'+k))??d}c
 const ecrire=(k,v)=>{try{localStorage.setItem('whisky_'+k,JSON.stringify(v));return true}catch(e){alert("Mémoire du téléphone pleine : la dernière modification n'est pas gardée.");return false}};
 // Adresse du script, commune à tous les appareils ; seul le code secret se saisit, il n'est jamais écrit ici
 const SCRIPT='https://script.google.com/macros/s/AKfycbw-WgQLwlRyLTg64c50slRURvwPPTPGjda7AyeYjM17iQaHmkNiA9Me1x72TfqaNN9P/exec';
-let items=lire('items',[]),attente=lire('attente',[]),conf=lire('conf',{url:'',code:''}),filtre=0,tab='oui',web=null,liste0='oui',cur=null,flux=null,encours=false;
+let items=lire('items',[]),attente=lire('attente',[]),conf=lire('conf',{url:'',code:''}),vue=lire('vue','petites'),filtre=0,tab='oui',web=null,liste0='oui',cur=null,flux=null,encours=false;
 if(!conf.url)conf.url=SCRIPT;
 const T={oui:'Goûtés',non:'Je voudrais',web:'Trouver'};
 // Les anciens avis cœur / beurk deviennent 3 et 1 étoiles
@@ -131,13 +136,16 @@ function carte(w,note,clic){const b=el('button','w'),pl=el('span','pl');
   const n=el('span','n',w.nom);n.append(el('small','',[w.distillerie,w.pays,w.age&&w.age+' ans',w.volume].filter(Boolean).join(' · ')));
   b.append(pl);if(note!=null){const e=el('span','e','★'.repeat(note));if(note)e.setAttribute('aria-label',note+' étoile(s) sur 3');b.append(e)}b.append(n);b.onclick=clic;return b}
 function vide(t,btn,f){const p=el('p','vide',t);if(btn){const b=el('button','p',btn);b.onclick=f;p.append(b)}return p}
-function dessine(){
+const VUES={grandes:['Grandes tuiles','<rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="16" rx="1.5"/>'],petites:['Petites tuiles',[3.5,10,16.5].map(x=>[4,13.5].map(y=>`<rect x="${x}" y="${y}" width="4" height="6.5" rx="1"/>`).join('')).join('')],liste:['Liste',[5,12,19].map(y=>`<path d="M4 ${y}h2M10 ${y}h10"/>`).join('')]};
+function vues(){$('liste').className=vue;$('vues').innerHTML=Object.entries(VUES).map(([k,[n,s]])=>`<button data-vue="${k}" aria-label="${n}" title="${n}" aria-pressed="${k==vue}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${s}</svg></button>`).join('')}
+$('vues').onclick=e=>{const b=e.target.closest('[data-vue]');if(b){vue=b.dataset.vue;ecrire('vue',vue);vues()}};
+function dessine(){vues();
   if(tab!='web')liste0=tab;
   const v=vivants(),liste=k=>v.filter(w=>(w.goute=='oui')==(k=='oui')),q=$('q').value.trim();
   $('tabs').replaceChildren(...Object.entries(T).map(([k,n])=>{const b=el('button');b.append(n);if(k!='web')b.append(el('b','',liste(k).length));b.setAttribute('aria-pressed',k==tab);b.onclick=()=>{tab=k;dessine();if(k=='web')$('q').focus()};return b}));
   $('q').placeholder=tab=='web'?'Nom du whisky, sur internet':'Chercher dans ma liste';
   $('bq').hidden=$('zweb').hidden=tab!='web';$('filtres').hidden=tab!='oui';
-  if(tab=='web'){$('liste').replaceChildren(...(web||[]).map(p=>{const w=fiche(p),d=deja(p.code);return carte(w,null,()=>ouvre(d||null,d?null:w))}));return}
+  if(tab=='web'){$('liste').replaceChildren(...(web||[]).map(p=>{const w=fiche(p),d=deja(p.code);return carte(w,null,()=>{ouvre(d||null,d?null:w);if(!d)complete(w)})}));return}
   $('filtres').replaceChildren(...[0,3,2,1].map(k=>{const b=el('button',k==filtre?'actif':'',(k?'★'.repeat(k):'Tous')+' ('+liste('oui').filter(w=>!k||note(w)==k).length+')');b.onclick=()=>{filtre=k;dessine()};return b}));
   const mots=norm(q).split(/\s+/).filter(Boolean);
   const l=liste(tab).filter(w=>tab!='oui'||!filtre||note(w)==filtre).filter(w=>{const t=norm([w.nom,w.distillerie,w.pays,w.type,w.commentaire,w.description,w.code_barres].join(' '));return mots.every(m=>t.includes(m))}).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
@@ -197,7 +205,8 @@ $('fichier').onchange=$('appareil').onchange=async e=>{const f=e.target.files[0]
 // Open Food Facts (base libre) : nom, marque, photo
 const OFF='https://world.openfoodfacts.org/',CHAMPS='code,product_name,brands,quantity,image_front_url,categories_tags';
 // Fiches vides ou fausses dans la base, complétées ici
-const CONNUS={'4954621004724':{nom:'Matsui The Daisen Mizunara Cask',distillerie:'Matsui',pays:'Japon',type:'Blended',degre:'40',description:'Blended japonais affiné en fûts de chêne japonais mizunara. Volume : 70 cl',photo:'https://cdn.shopify.com/s/files/1/0892/8028/2967/files/matsui_daisn_mizunara.jpg?v=1744271522'},
+const CONNUS={'4970860880080':{nom:'Hatozaki Pure Malt',distillerie:'Hatozaki',pays:'Japon',type:'Blended',degre:'46',description:'Assemblage 100 % malt de la distillerie Kaikyo, vieilli en fûts de bourbon, de xérès et de chêne mizunara. Volume : 70 cl'},
+  '4954621004724':{nom:'Matsui The Daisen Mizunara Cask',distillerie:'Matsui',pays:'Japon',type:'Blended',degre:'40',description:'Blended japonais affiné en fûts de chêne japonais mizunara. Volume : 70 cl',photo:'https://cdn.shopify.com/s/files/1/0892/8028/2967/files/matsui_daisn_mizunara.jpg?v=1744271522'},
   '4904230035725':{nom:'Nikka Coffey Malt',distillerie:'Nikka',pays:'Japon',degre:'45',description:'Volume : 70 cl',photo:'https://images.openfoodfacts.org/images/products/392/387/403/5725/front_en.9.400.jpg'},
   '4901903064099':{nom:'Togouchi Kiwami',distillerie:'Togouchi',pays:'Japon',type:'Blended',degre:'40',description:'Volume : 70 cl'}};
 const bidon=n=>!n||n.trim().length<2||/^(chargement|loading|unknown|inconnu|sans nom|test|produit|product)\b/i.test(n.trim());
@@ -217,6 +226,17 @@ async function secours(q){for(const t of /whisk/i.test(q)?[q]:[q+' whisky',q]){
     const x=await fetch('https://search.openfoodfacts.org/search?page_size=24&langs=fr,en&fields='+CHAMPS+'&q='+encodeURIComponent(t),{signal:AbortSignal.timeout(10000)});
     if(!x.ok)throw Error();const h=(await x.json()).hits||[];if(h.length)return h}return[]}
 async function code2(c){if(!conf.code)return null;try{const p=(await api({action:'code',q:c},45000)).produit;if(!p)return null;const o=titre(p.titre);return{...o,distillerie:p.marque,photo:p.photo,degre:o.degre||p.degre||'',pays:p.pays||'',type:p.type||'',description:[p.description,o.description].filter(Boolean).join('\n')}}catch(e){return null}}
+// Complète la fiche ouverte avec les boutiques, sans toucher à ce que tu as déjà modifié
+async function complete(f){const c=f.code_barres,moi=cur,a=$('avert');
+  if(!c||(CONNUS[c]&&CONNUS[c].photo))return;
+  if(!conf.code){if(!f.nom)a.textContent='Bouteille inconnue. Saisis ton code secret dans les réglages pour chercher aussi dans les boutiques.';return}
+  const photo=cur.photo,nom=$('nom').value;a.textContent='Je cherche dans les boutiques… (30 secondes au plus)';
+  const g=await code2(c);if(cur!==moi||!$('fiche').open)return;
+  if(!g){a.textContent=f.nom?'Les boutiques n\'ont rien de plus. Vérifie le nom.':'Aucune des boutiques interrogées ne connaît ce code. Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';return}
+  if(g.nom&&$('nom').value==nom&&(!nom||!f.distillerie))$('nom').value=g.nom;
+  for(const k of CH)if(g[k]&&!$(k).value.trim())$(k).value=g[k];
+  if(g.photo&&cur.photo==photo){cur.photo=g.photo;choix()}
+  a.textContent='Complété par une boutique. Vérifie avant d\'enregistrer.'}
 let tour=0;
 async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$('info').textContent='Écris au moins deux lettres.';return}
   web=[];dessine();$('info').textContent='Recherche de « '+q+' »…';let r;
@@ -232,11 +252,8 @@ async function parCode(c){const d=deja(c),moi=++tour;if(d)return ouvre(d);
   $('info').textContent='Recherche du code '+c+'…';
   try{const r=await fetch(OFF+'api/v2/product/'+encodeURIComponent(c)+'.json?fields='+CHAMPS,{signal:AbortSignal.timeout(10000)}),j=r.status==404?{}:await r.json();if(moi!=tour)return;
     let f=fiche({...j.product,code:c});
-    if(!f.nom){$('info').textContent='Pas dans la base libre, je cherche dans les boutiques… (30 secondes au plus)';const g=await code2(c);if(moi!=tour)return;if(g)f={...f,...g,photo:g.photo||f.photo}}
-    $('info').textContent='';
-    if(!f.nom)f.avert=(f.photo?'La base a la photo mais pas le nom.':'Aucune des boutiques interrogées ne connaît ce code.')+' Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';
-    ouvre(null,f)}
-  catch(e){if(moi==tour){$('info').textContent='';ouvre(null,{...CONNUS[c],code_barres:c,avert:'Base injoignable. Le code est gardé, complète le reste.'})}}}
+    $('info').textContent='';ouvre(null,f);complete(f)}
+  catch(e){if(moi==tour){$('info').textContent='';const f={...CONNUS[c],code_barres:c};ouvre(null,f);complete(f)}}}
 
 // Scanner
 function stop(){flux&&flux.getTracks().forEach(t=>t.stop());flux=null;if($('scan').open)$('scan').close()}
