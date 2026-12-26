@@ -100,8 +100,8 @@ video{width:100%;border-radius:12px;background:#000}
 <dialog id="scan"><h2>Vise le code-barres</h2><video id="cam" playsinline muted></video><button id="bstop" class="bas" style="width:100%">Annuler</button></dialog>
 
 <dialog id="reg"><form id="fr"><h2>Liaison Google Sheet</h2>
-<label for="url">Adresse de l'Apps Script (finit par /exec)</label><input id="url" type="url">
 <label for="code">Code secret (celui de Code.gs)</label><input id="code" type="password" autocomplete="off">
+<details style="margin-top:12px"><summary class="aide" style="cursor:pointer">Adresse du script (déjà remplie)</summary><label for="url">Adresse de l'Apps Script (finit par /exec)</label><input id="url" type="url"></details>
 <p class="aide" id="rinfo" role="status"></p>
 <button type="button" id="bqr" style="width:100%;margin-top:14px" hidden>Relier mon téléphone avec un QR code</button><div id="qr"></div>
 <div class="l bas"><button type="button" data-ferme>Fermer</button><button class="p">Enregistrer et tester</button></div></form></dialog>
@@ -110,7 +110,10 @@ const $=i=>document.getElementById(i);
 const CH=['nom','distillerie','pays','type','age','degre','commentaire','description','code_barres','lien_whiskybase'];
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('whisky_'+k))??d}catch(e){return d}};
 const ecrire=(k,v)=>{try{localStorage.setItem('whisky_'+k,JSON.stringify(v));return true}catch(e){alert("Mémoire du téléphone pleine : la dernière modification n'est pas gardée.");return false}};
+// Adresse du script, commune à tous les appareils ; seul le code secret se saisit, il n'est jamais écrit ici
+const SCRIPT='https://script.google.com/macros/s/AKfycbw-WgQLwlRyLTg64c50slRURvwPPTPGjda7AyeYjM17iQaHmkNiA9Me1x72TfqaNN9P/exec';
 let items=lire('items',[]),attente=lire('attente',[]),conf=lire('conf',{url:'',code:''}),filtre=0,tab='oui',web=null,cur=null,flux=null,encours=false;
+if(!conf.url)conf.url=SCRIPT;
 const T={oui:'Goûtés',non:'Je voudrais',web:'Trouver'};
 // Les anciens avis cœur / beurk deviennent 3 et 1 étoiles
 const note=w=>({coeur:3,beurk:1})[w.avis]||+w.avis||0;
@@ -139,10 +142,10 @@ function dessine(){
   if(!l.length)$('liste').append(q?vide('« '+q+' » n\'est pas dans cette liste.','Chercher sur internet',()=>{tab='web';dessine();parNom()}):vide(filtre&&tab=='oui'?'Aucun whisky avec cette note.':'Rien ici pour le moment.','Trouver un whisky',()=>{tab='web';dessine();$('q').focus()}));
 }
 let vu='';
-function etat(t){const e=$('etat'),non=!conf.url;e.classList.toggle('al',non||!!t&&t!=ENC);
-  e.textContent=non?"Cet appareil n'est pas relié au Google Sheet. Appuie ici pour le relier.":t||(attente.length?attente.length+' modification(s) à envoyer':'À jour avec le Google Sheet'+(vu?' à '+vu:'')+' · Actualiser')}
+function etat(t){const e=$('etat'),non=!conf.url||!conf.code;e.classList.toggle('al',non||!!t&&t!=ENC);
+  e.textContent=non?"Cet appareil n'est pas relié au Google Sheet. Appuie ici et saisis ton code secret.":t||(attente.length?attente.length+' modification(s) à envoyer':'À jour avec le Google Sheet'+(vu?' à '+vu:'')+' · Actualiser')}
 const ENC='Synchronisation…';
-$('etat').onclick=()=>conf.url?sync():$('breg').click();
+$('etat').onclick=()=>conf.code?sync():$('breg').click();
 
 async function api(o,ms=10000){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
@@ -153,7 +156,7 @@ async function api(o,ms=10000){
   finally{clearTimeout(t)}
 }
 async function sync(){
-  if(!conf.url||encours)return;encours=true;etat(ENC);let err='';
+  if(!conf.url||!conf.code||encours)return;encours=true;etat(ENC);let err='';
   try{const env=items.filter(w=>attente.includes(w.id)),v=Object.fromEntries(env.map(w=>[w.id,String(w.maj)]));
     const j=await api({action:'sync',items:env});
     attente=attente.filter(id=>{const w=items.find(x=>x.id==id);return w&&String(w.maj)!==v[id]});
@@ -208,7 +211,7 @@ async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$(
   try{
     try{const x=await fetch(OFF+'cgi/search.pl?action=process&json=1&page_size=24&tagtype_0=categories&tag_contains_0=contains&tag_0=whisky&fields='+CHAMPS+'&search_terms='+encodeURIComponent(q),{signal:AbortSignal.timeout(12000)});
       if(!x.ok)throw Error();r=(await x.json()).products||[]}
-    catch(e){try{r=await secours(q)}catch(e2){if(!conf.url)throw Error('La base ne répond pas. Réessaie dans un moment.');r=(await api({action:'cherche',q},20000)).resultats}}
+    catch(e){try{r=await secours(q)}catch(e2){if(!conf.code)throw Error('La base ne répond pas. Réessaie dans un moment.');r=(await api({action:'cherche',q},20000)).resultats}}
     if(moi!=tour)return;web=r.filter(p=>!bidon(p.product_name)||CONNUS[p.code]);
     $('info').textContent=web.length?web.length+' trouvé(s). Touche une bouteille pour l\'ajouter.':'Rien trouvé pour « '+q+' ». Essaie juste la marque, ou « À la main ».';dessine()
   }catch(e){if(moi==tour)$('info').textContent=e.message}}
@@ -240,10 +243,11 @@ $('lien_whiskybase').oninput=e=>{const u=wb(e.target.value.trim()),m=u&&u.pathna
   if(m&&!$('nom').value.trim())$('nom').value=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase())};
 
 $('plus').onclick=()=>ouvre();$('q').oninput=dessine;
-$('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('qr').replaceChildren();$('bqr').hidden=!conf.url;$('reg').showModal()};
-$('fr').onsubmit=async e=>{e.preventDefault();const n={url:$('url').value.trim(),code:$('code').value.trim()};
+$('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('qr').replaceChildren();$('bqr').hidden=!conf.code;$('reg').showModal()};
+$('fr').onsubmit=async e=>{e.preventDefault();const n={url:$('url').value.trim()||SCRIPT,code:$('code').value.trim()};
   if(n.url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)){$('rinfo').textContent="L'adresse doit commencer par https://script.google.com/ et finir par /exec.";return}
-  if(n.url!=conf.url){attente=items.map(w=>w.id);ecrire('attente',attente)}
+  if(!n.code){$('rinfo').textContent='Saisis ton code secret.';$('code').focus();return}
+  if(n.url!=conf.url||!conf.code){attente=items.map(w=>w.id);ecrire('attente',attente)}
   conf=n;ecrire('conf',conf);if(!conf.url){etat();$('reg').close();return}
   $('rinfo').textContent='Test en cours…';const err=await sync();$('rinfo').textContent=err||'Liaison réussie.';$('bqr').hidden=!!err};
 // Le QR code contient l'adresse et le code secret : ils passent après le # et ne sont donc envoyés à aucun serveur
@@ -255,7 +259,7 @@ function relier(){if(!location.hash.startsWith('#relier='))return;let n;try{n=JS
   history.replaceState(null,'',location.pathname);
   if(!n||!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)||typeof n.code!='string')return;
   if(n.url==conf.url&&n.code==conf.code)return;
-  if(confirm("Relier cet appareil à ton Google Sheet ? Accepte seulement si tu viens de scanner ton propre QR code.")){if(n.url!=conf.url){attente=items.map(w=>w.id);ecrire('attente',attente)}conf={url:n.url,code:n.code};ecrire('conf',conf)}}
+  if(confirm("Relier cet appareil à ton Google Sheet ? Accepte seulement si tu viens de scanner ton propre QR code.")){if(n.url!=conf.url||!conf.code){attente=items.map(w=>w.id);ecrire('attente',attente)}conf={url:n.url,code:n.code};ecrire('conf',conf)}}
 addEventListener('hashchange',()=>{relier();sync()});
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 for(const w of vivants()){const k=CONNUS[w.code_barres];if(k&&bidon(w.nom)){for(const c in k)if(c=='nom'||!w[c]||bidon(w[c]))w[c]=k[c];w.maj=String(Date.now());if(!attente.includes(w.id))attente.push(w.id);ecrire('items',items);ecrire('attente',attente)}}
