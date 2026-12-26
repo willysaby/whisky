@@ -1,7 +1,7 @@
 /* Ouvre l'appli sans réseau. Ne touche qu'à ses propres fichiers,
    car EPI et les autres sites partagent la même adresse willysaby.github.io. */
-const CACHE = 'whisky-v6';
-const FICHIERS = ['./', './manifest.json', './qrcode.js', './icon-192.png', './icon-512.png'];
+const CACHE = 'whisky-v8';
+const FICHIERS = ['./', './manifest.json', './qrcode.js', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));

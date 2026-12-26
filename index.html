@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1d1a18">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
 <title>Les whiskys de Willy</title>
 <style>
 :root{color-scheme:dark;--fond:#1d1a18;--carte:#292522;--haut:#38322d;--texte:#f5f0ea;--doux:#b8aca1;--trait:#453d37;--accent:#f1f1ef;--sur:#1d1a18;--etoile:#e09a5b}
@@ -79,11 +79,12 @@ video{width:100%;border-radius:12px;background:#000}
 <div id="liste"></div></main>
 <button id="plus" class="p">+ Ajouter</button>
 <dialog id="ajout"><h2>Ajouter un whisky</h2>
-<button data-a="scan" class="p">Scanner le code-barres</button><button data-a="nom">Chercher par le nom</button><button data-a="main">Saisir à la main</button><button style="background:none">Annuler</button></dialog>
+<button data-a="scan" class="p">Scanner le code-barres</button><button data-a="nom">Chercher par le nom</button><button data-a="lien">Coller le lien d'une boutique</button><button data-a="main">Saisir à la main</button><button style="background:none">Annuler</button></dialog>
 
 <dialog id="fiche"><form id="form"><h2 id="ftitre"></h2>
 <img id="fphoto" alt="Photo de la bouteille" hidden>
 <div class="l"><button type="button" id="bphoto">Prendre une photo</button><button type="button" id="bgal">Galerie</button><button type="button" id="bphotosup" class="f" hidden>Retirer</button></div>
+<label for="lien_whiskybase">Remplir depuis le lien d'une boutique</label><div class="l"><input id="lien_whiskybase" type="url" placeholder="Colle le lien ici"><button type="button" class="f" id="blien">Remplir</button></div><p class="aide" id="alien" role="status"></p>
 <p class="aide" id="avert" role="status" style="color:var(--etoile)"></p>
 <label for="nom">Nom</label><input id="nom" required maxlength="200">
 <label>Ma liste</label><div class="l" id="goute"><button type="button" data-v="oui">Goûté</button><button type="button" data-v="non">Je voudrais</button></div>
@@ -95,8 +96,6 @@ video{width:100%;border-radius:12px;background:#000}
 <datalist id="types"><option>Single malt<option>Blended<option>Bourbon<option>Rye<option>Single grain</datalist>
 <label for="description">Description</label><textarea id="description" rows="4" maxlength="5000" placeholder="Infos de l'étiquette : fût, lot, volume, mise en bouteille…"></textarea>
 <label for="code_barres">Code-barres</label><div class="l"><input id="code_barres" inputmode="numeric"><button type="button" class="f" id="bcode">Chercher sur le web</button></div>
-<label for="lien_whiskybase">Lien Whiskybase</label><div class="l"><input id="lien_whiskybase" type="url" placeholder="Colle le lien ici"><button type="button" class="f" id="bwb">Ouvrir</button></div>
-<p class="aide">« Ouvrir » lance la recherche du nom sur Whiskybase. Colle ensuite le lien de la fiche : le nom se remplit s'il est vide.</p>
 <div class="l bas"><button type="button" data-ferme>Annuler</button><button class="p">Enregistrer</button></div>
 <button type="button" id="bsup" style="width:100%;margin-top:8px">Supprimer ce whisky</button></form></dialog>
 
@@ -179,7 +178,7 @@ function garde(w){
 function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
   $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
 function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:liste0,avis:'',photo:'',date:'',supprime:'',...pre};
-  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('bcode').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
+  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('alien').textContent='';$('bcode').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
   CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
 for(const k of['goute','avis'])$(k).onclick=e=>{const c=e.target.closest('[data-v]'),v=c&&c.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
 $('form').onsubmit=e=>{e.preventDefault();CH.forEach(c=>cur[c]=$(c).value.trim());if(!cur.nom)return $('nom').focus();
@@ -198,14 +197,15 @@ $('fichier').onchange=$('appareil').onchange=async e=>{const f=e.target.files[0]
 // Open Food Facts (base libre) : nom, marque, photo
 const OFF='https://world.openfoodfacts.org/',CHAMPS='code,product_name,brands,quantity,image_front_url,categories_tags';
 // Fiches vides ou fausses dans la base, complétées ici
-const CONNUS={'4904230035725':{nom:'Nikka Coffey Malt',distillerie:'Nikka',pays:'Japon',degre:'45',description:'Volume : 70 cl',photo:'https://images.openfoodfacts.org/images/products/392/387/403/5725/front_en.9.400.jpg'},
+const CONNUS={'4954621004724':{nom:'Matsui The Daisen Mizunara Cask',distillerie:'Matsui',pays:'Japon',type:'Blended',degre:'40',description:'Blended japonais affiné en fûts de chêne japonais mizunara. Volume : 70 cl',photo:'https://cdn.shopify.com/s/files/1/0892/8028/2967/files/matsui_daisn_mizunara.jpg?v=1744271522'},
+  '4904230035725':{nom:'Nikka Coffey Malt',distillerie:'Nikka',pays:'Japon',degre:'45',description:'Volume : 70 cl',photo:'https://images.openfoodfacts.org/images/products/392/387/403/5725/front_en.9.400.jpg'},
   '4901903064099':{nom:'Togouchi Kiwami',distillerie:'Togouchi',pays:'Japon',type:'Blended',degre:'40',description:'Volume : 70 cl'}};
 const bidon=n=>!n||n.trim().length<2||/^(chargement|loading|unknown|inconnu|sans nom|test|produit|product)\b/i.test(n.trim());
 // « Whisky NIKKA Coffey Malt 45% 70cl » → nom propre, degré, âge et volume
 function titre(t){const o={nom:t,degre:'',age:'',description:''};
   o.nom=o.nom.replace(/(\d{2}(?:[.,]\d+)?)\s*(?:%|°)(?:\s*vol\.?)?/i,(_,d)=>{o.degre=d;return' '}).replace(/(\d+(?:[.,]\d+)?)\s*(cl|ml|l)\b\.?/i,(m,n,u)=>{o.description='Volume : '+n+' '+u.toLowerCase();return' '});
   const a=o.nom.match(/(\d{1,2})\s*(ans|years?|yo\b)/i);if(a)o.age=a[1];
-  o.nom=o.nom.replace(/^\s*(whisky|whiskey)\s+/i,'').replace(/\(\s*\)/g,'').replace(/[\s,\-–|]+$/,'').replace(/\s+/g,' ').trim().replace(/\b[A-ZÀ-Ý]{4,}\b/g,m=>m[0]+m.slice(1).toLowerCase());
+  o.nom=o.nom.replace(/(\d{1,2})\s*(years?|yo)\b(\s*old)?/gi,'$1 ans').replace(/^\s*(whisky|whiskey)\s+/i,'').replace(/[\s,]+(blended\s+)?whiske?y[\s,]*$/i,'').replace(/\(\s*\)/g,'').replace(/[\s,\-–|]+$/,'').replace(/\s+/g,' ').trim().replace(/\b[A-ZÀ-Ý]{4,}\b/g,m=>m[0]+m.slice(1).toLowerCase());
   return o}
 const deja=c=>c&&vivants().find(w=>w.code_barres==c);
 function fiche(p){const n=bidon(p.product_name)?'':p.product_name,ms=[].concat(p.brands||'').join(',').split(',').map(x=>x.trim().replace(/^[a-z]{2}:/,'')).filter(Boolean),m=ms.find(x=>norm(n).includes(norm(x)))||(n?ms[ms.length-1]:ms[0])||'',vol=/\d\s*(ml|cl|l)\b/i.test(p.quantity||'')?p.quantity:'',a=n.match(/(\d{1,2})\s*(ans|years?|yo\b)/i),c=(p.categories_tags||[]).join(' ');
@@ -216,7 +216,7 @@ function fiche(p){const n=bidon(p.product_name)?'':p.product_name,ms=[].concat(p
 async function secours(q){for(const t of /whisk/i.test(q)?[q]:[q+' whisky',q]){
     const x=await fetch('https://search.openfoodfacts.org/search?page_size=24&langs=fr,en&fields='+CHAMPS+'&q='+encodeURIComponent(t),{signal:AbortSignal.timeout(10000)});
     if(!x.ok)throw Error();const h=(await x.json()).hits||[];if(h.length)return h}return[]}
-async function code2(c){if(!conf.code)return null;try{const p=(await api({action:'code',q:c},20000)).produit;return p?{...titre(p.titre),distillerie:p.marque,photo:p.photo}:null}catch(e){return null}}
+async function code2(c){if(!conf.code)return null;try{const p=(await api({action:'code',q:c},45000)).produit;if(!p)return null;const o=titre(p.titre);return{...o,distillerie:p.marque,photo:p.photo,degre:o.degre||p.degre||'',pays:p.pays||'',type:p.type||'',description:[p.description,o.description].filter(Boolean).join('\n')}}catch(e){return null}}
 let tour=0;
 async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$('info').textContent='Écris au moins deux lettres.';return}
   web=[];dessine();$('info').textContent='Recherche de « '+q+' »…';let r;
@@ -232,9 +232,9 @@ async function parCode(c){const d=deja(c),moi=++tour;if(d)return ouvre(d);
   $('info').textContent='Recherche du code '+c+'…';
   try{const r=await fetch(OFF+'api/v2/product/'+encodeURIComponent(c)+'.json?fields='+CHAMPS,{signal:AbortSignal.timeout(10000)}),j=r.status==404?{}:await r.json();if(moi!=tour)return;
     let f=fiche({...j.product,code:c});
-    if(!f.nom){$('info').textContent='Pas dans la première base, je regarde dans la deuxième…';const g=await code2(c);if(moi!=tour)return;if(g)f={...f,...g,photo:g.photo||f.photo}}
+    if(!f.nom){$('info').textContent='Pas dans la base libre, je cherche dans les boutiques… (30 secondes au plus)';const g=await code2(c);if(moi!=tour)return;if(g)f={...f,...g,photo:g.photo||f.photo}}
     $('info').textContent='';
-    if(!f.nom)f.avert=(f.photo?'La base a la photo mais pas le nom.':'Bouteille inconnue des deux bases.')+' Appuie sur « Chercher sur le web » plus bas, copie le titre du bon résultat et colle-le dans Nom : le degré et le volume se rempliront.';
+    if(!f.nom)f.avert=(f.photo?'La base a la photo mais pas le nom.':'Aucune des boutiques interrogées ne connaît ce code.')+' Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';
     ouvre(null,f)}
   catch(e){if(moi==tour){$('info').textContent='';ouvre(null,{...CONNUS[c],code_barres:c,avert:'Base injoignable. Le code est gardé, complète le reste.'})}}}
 
@@ -248,18 +248,28 @@ $('bscan').onclick=async()=>{
     const f=flux;while(flux===f){const r=await det.detect($('cam')).catch(()=>[]);if(flux!==f)return;if(r.length){stop();parCode(r[0].rawValue);return}await new Promise(x=>setTimeout(x,200))}
   }catch(e){stop();$('info').textContent="Appareil photo inaccessible : vérifie l'autorisation du navigateur."}};
 
-// Whiskybase : lien seulement, aucune lecture automatique du site
-const wb=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/(^|\.)whiskybase\.com$/.test(x.hostname)?x:null}catch(e){return null}};
 $('code_barres').oninput=e=>$('bcode').hidden=!e.target.value.trim();
 $('bcode').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent($('code_barres').value.trim()+' whisky'),'_blank','noopener');
-$('bwb').onclick=()=>{const u=wb($('lien_whiskybase').value.trim());window.open(u?u.href:'https://www.whiskybase.com/search?q='+encodeURIComponent($('nom').value.trim()),'_blank','noopener')};
-$('lien_whiskybase').oninput=e=>{const u=wb(e.target.value.trim()),m=u&&u.pathname.match(/\/whisky\/\d+\/([^/]+)/);
-  if(m&&!$('nom').value.trim())$('nom').value=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase())};
-
+// Lien d'une boutique : photo, nom, description lus par l'Apps Script
+const lien=t=>(String(t||'').match(/https?:\/\/\S+/)||[''])[0];
+async function remplit(){const u=lien($('lien_whiskybase').value),a=$('alien'),moi=cur;if(!u){a.textContent='Colle d\'abord le lien d\'une page.';return}
+  $('lien_whiskybase').value=u;if(!conf.code){a.textContent='Relie d\'abord cet appareil avec ton code secret (réglages).';return}
+  a.textContent='Lecture de la page…';
+  try{const p=(await api({action:'page',q:u},30000)).produit;if(cur!==moi)return;const o=titre(p.titre);
+    o.description=[p.description,o.description].filter(Boolean).join('\n');o.distillerie=p.marque;o.code_barres=p.code;
+    if(!o.degre)o.degre=titre(p.description||'').degre;
+    for(const k in o)if(o[k]&&!$(k).value.trim())$(k).value=o[k];
+    if(p.photo){cur.photo=p.photo;choix()}$('bcode').hidden=!$('code_barres').value;
+    a.textContent=(p.photo?'Rempli.':'Rempli, mais sans photo.')+' Vérifie avant d\'enregistrer.'}
+  catch(e){if(cur===moi)a.textContent=e.message=='Action inconnue'?'Mets d\'abord à jour Code.gs dans ton Apps Script.':e.message}}
+$('blien').onclick=remplit;$('lien_whiskybase').addEventListener('paste',()=>setTimeout(remplit));
+// Page partagée depuis Chrome ou Google vers l'appli
+function partage(){const p=new URLSearchParams(location.search),u=lien(p.get('url'))||lien(p.get('text'));if(!location.search)return;
+  history.replaceState(null,'',location.pathname+location.hash);if(u){ouvre(null,{lien_whiskybase:u});remplit()}}
 $('nom').addEventListener('paste',()=>setTimeout(()=>{const o=titre($('nom').value);for(const k in o)if(o[k]&&(k=='nom'||!$(k).value.trim()))$(k).value=o[k]}));
 $('plus').onclick=()=>$('ajout').showModal();
 $('ajout').onclick=e=>{const b=e.target.closest('button');if(e.target!=$('ajout')&&!b)return;$('ajout').close();const k=b&&b.dataset.a;
-  if(k=='main')return ouvre();if(!k)return;$('q').value='';tab='web';web=null;$('info').textContent='';dessine();scrollTo(0,0);k=='scan'?$('bscan').click():$('q').focus()};$('q').oninput=dessine;
+  if(k=='main')return ouvre();if(k=='lien'){ouvre();return $('lien_whiskybase').focus()}if(!k)return;$('q').value='';tab='web';web=null;$('info').textContent='';dessine();scrollTo(0,0);k=='scan'?$('bscan').click():$('q').focus()};$('q').oninput=dessine;
 $('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('qr').replaceChildren();$('bqr').hidden=!conf.code;$('reg').showModal()};
 $('fr').onsubmit=async e=>{e.preventDefault();const n={url:$('url').value.trim()||SCRIPT,code:$('code').value.trim()};
   if(n.url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)){$('rinfo').textContent="L'adresse doit commencer par https://script.google.com/ et finir par /exec.";return}
@@ -280,7 +290,7 @@ function relier(){if(!location.hash.startsWith('#relier='))return;let n;try{n=JS
 addEventListener('hashchange',()=>{relier();sync()});
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 for(const w of vivants()){const k=CONNUS[w.code_barres];if(k&&bidon(w.nom)){for(const c in k)if(c=='nom'||!w[c]||bidon(w[c]))w[c]=k[c];w.maj=String(Date.now());if(!attente.includes(w.id))attente.push(w.id);ecrire('items',items);ecrire('attente',attente)}}
-relier();dessine();etat();sync();
+relier();dessine();etat();sync();partage();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script></body></html>
