@@ -80,13 +80,13 @@ video{width:100%;border-radius:12px;background:#000}
 
 <dialog id="fiche"><form id="form"><h2 id="ftitre"></h2>
 <img id="fphoto" alt="Photo de la bouteille" hidden>
-<div class="l"><button type="button" id="bphoto">Ajouter une photo</button><button type="button" id="bphotosup" class="f" hidden>Retirer</button></div>
+<div class="l"><button type="button" id="bphoto">Prendre une photo</button><button type="button" id="bgal">Galerie</button><button type="button" id="bphotosup" class="f" hidden>Retirer</button></div>
 <p class="aide" id="avert" role="status" style="color:var(--etoile)"></p>
 <label for="nom">Nom</label><input id="nom" required maxlength="200">
 <label>Ma liste</label><div class="l" id="goute"><button type="button" data-v="oui">Goûté</button><button type="button" data-v="non">Je voudrais</button></div>
 <div id="zavis"><label>Ma note</label><div class="l" id="avis"><button type="button" data-v="1"><b>★</b>Ne pas reprendre</button><button type="button" data-v="2"><b>★★</b>Correct, pas à mon goût</button><button type="button" data-v="3"><b>★★★</b>J'adore</button></div></div>
 <label for="commentaire">Mon commentaire</label><textarea id="commentaire" rows="2" maxlength="2000" placeholder="Tourbé, fruité, bu chez…"></textarea>
-<input id="fichier" type="file" accept="image/*" hidden>
+<input id="fichier" type="file" accept="image/*" hidden><input id="appareil" type="file" accept="image/*" capture="environment" hidden>
 <div class="l"><div><label for="distillerie">Distillerie / marque</label><input id="distillerie"></div><div><label for="pays">Pays / région</label><input id="pays"></div></div>
 <div class="l"><div><label for="type">Type</label><input id="type" list="types"></div><div><label for="age">Âge</label><input id="age" inputmode="numeric"></div><div><label for="degre">Degré</label><input id="degre" inputmode="decimal"></div></div>
 <datalist id="types"><option>Single malt<option>Blended<option>Bourbon<option>Rye<option>Single grain</datalist>
@@ -173,7 +173,7 @@ function garde(w){
   if(!attente.includes(w.id))attente.push(w.id);ecrire('attente',attente);dessine();etat();sync();return true;
 }
 function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
-  $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;$('bphoto').textContent=cur.photo?'Changer la photo':'Ajouter une photo';if(cur.photo)$('fphoto').src=cur.photo}
+  $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
 function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:tab=='non'?'non':'oui',avis:'',photo:'',date:'',supprime:'',...pre};
   $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('bcode').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
   CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
@@ -185,8 +185,8 @@ $('bsup').onclick=()=>{if(confirm('Supprimer « '+cur.nom+' » ?')){cur.supprime
 document.querySelectorAll('[data-ferme]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 // Photo réduite pour tenir dans une cellule du Sheet
-$('bphoto').onclick=()=>$('fichier').click();$('bphotosup').onclick=()=>{cur.photo='';choix()};
-$('fichier').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+$('bphoto').onclick=()=>$('appareil').click();$('bgal').onclick=()=>$('fichier').click();$('bphotosup').onclick=()=>{cur.photo='';choix()};
+$('fichier').onchange=$('appareil').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const b=await createImageBitmap(f);let t=480,q=.75,d;
     do{const s=Math.min(1,t/Math.max(b.width,b.height)),c=el('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);t*=.85;q=Math.max(.5,q-.05)}while(d.length>40000);
     cur.photo=d;choix()}catch(x){alert("Cette image n'est pas lisible.")}};
