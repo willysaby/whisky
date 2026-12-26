@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1b1c1e">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mes whiskys</title>
+<style>
+:root{color-scheme:dark;--fond:#1b1c1e;--carte:#26282b;--haut:#303337;--texte:#f1f1ef;--doux:#a9adb2;--trait:#3b3e43;--accent:#f1f1ef;--sur:#1b1c1e;--etoile:#e09a5b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 Inter,Roboto,system-ui,sans-serif;padding-bottom:104px}
+.in{max-width:960px;margin:auto;padding:0 16px}
+h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}h1{font-size:28px;flex:1}h2{font-size:22px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--etoile);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border:0;background:var(--haut);border-radius:12px;padding:8px 14px}
+button.p{background:var(--accent);color:var(--sur);font-weight:600}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--trait);border-radius:12px;background:var(--fond)}
+::placeholder{color:var(--doux);opacity:1}
+label{display:block;margin:14px 0 6px;color:var(--doux);font-size:14px}
+header{padding-top:20px}header .t{display:flex;align-items:center}
+#breg{background:none;padding:10px;width:44px;margin-right:-10px}#breg svg{display:block;width:24px}
+#etat{font-size:14px;color:var(--doux);margin:2px 0 16px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--carte);border-radius:14px;padding:4px;margin-bottom:12px}
+#tabs button{background:none;color:var(--doux);padding:8px 2px;font-weight:500;border-radius:10px}#tabs b{font-weight:500;margin-left:6px;opacity:.7}
+#tabs [aria-pressed=true]{background:var(--haut);color:var(--texte)}
+#fq{display:flex;gap:8px}#q{flex:1;background:var(--carte);border-color:transparent}#fq button{background:var(--accent);color:var(--sur);font-weight:600}
+#filtres{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}#filtres button{background:none;border:1px solid var(--trait);border-radius:22px;padding:6px 12px;font-size:15px}
+.actif,#filtres .actif{background:var(--accent)!important;color:var(--sur)!important}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px;padding-top:16px}
+.w{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:none;padding:0;text-align:left;border-radius:16px}
+.w .pl{display:grid;place-items:center;flex:none;height:200px;border-radius:16px;overflow:hidden;background:var(--carte);color:#6f747a}.w .pl svg{height:96px}
+.w img{width:100%;height:100%;object-fit:cover}
+.w .n{padding:10px 2px 0;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.w small{display:block;color:var(--doux);font-weight:400;font-size:14px;margin-top:2px}
+.w .e{color:var(--etoile);font-size:16px;letter-spacing:2px;padding:8px 2px 0;margin-bottom:-6px}.w .e:empty{display:none}
+#plus{position:fixed;right:16px;bottom:24px;box-shadow:0 6px 20px #0008;border-radius:26px;padding:13px 20px}
+dialog{border:0;border-radius:20px;background:var(--carte);color:var(--texte);width:min(600px,calc(100vw - 16px));max-width:none;max-height:94dvh;padding:20px;overflow:auto}
+dialog::backdrop{background:#000a}
+.l{display:flex;gap:8px}.l>*{flex:1}.l>.f{flex:none}
+#avis button{font-size:13px;line-height:1.25;padding:10px 4px}#avis b{display:block;font-size:19px;letter-spacing:1px;color:var(--etoile)}#avis .actif b{color:#9a4f12}
+#fphoto{max-height:220px;max-width:100%;border-radius:14px;display:block;margin:8px auto}
+video{width:100%;border-radius:12px;background:#000}
+.vide{grid-column:1/-1;text-align:center;color:var(--doux);padding:40px 12px}.vide button{display:block;margin:16px auto 0}
+.bas{margin-top:18px}.aide{font-size:14px;color:var(--doux);margin:8px 0 0}
+</style></head><body>
+<header><div class="in"><div class="t"><h1>Mes whiskys</h1><button id="breg" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+<div id="etat" role="status"></div>
+<div id="tabs"></div>
+<form id="fq"><input id="q" type="search" enterkeyhint="search" aria-label="Chercher"><button id="bq">Chercher</button></form></div></header>
+<main class="in"><div id="filtres"></div>
+<div id="zweb" hidden><button id="bscan" class="bas" style="width:100%">Scanner un code-barres</button><p class="aide" id="info" role="status"></p></div>
+<div id="liste"></div></main>
+<button id="plus" class="p">+ À la main</button>
+
+<dialog id="fiche"><form id="form"><h2 id="ftitre"></h2>
+<img id="fphoto" alt="Photo de la bouteille" hidden>
+<label for="nom">Nom</label><input id="nom" required maxlength="200">
+<label>Ma liste</label><div class="l" id="goute"><button type="button" data-v="oui">Goûté</button><button type="button" data-v="non">Je voudrais</button></div>
+<div id="zavis"><label>Ma note</label><div class="l" id="avis"><button type="button" data-v="1"><b>★</b>Ne pas reprendre</button><button type="button" data-v="2"><b>★★</b>Correct, pas à mon goût</button><button type="button" data-v="3"><b>★★★</b>J'adore</button></div></div>
+<label for="commentaire">Mon commentaire</label><textarea id="commentaire" rows="2" maxlength="2000" placeholder="Tourbé, fruité, bu chez…"></textarea>
+<div class="l bas"><button type="button" id="bphoto">Prendre une photo</button><button type="button" id="bphotosup" hidden>Retirer</button></div>
+<input id="fichier" type="file" accept="image/*" hidden>
+<div class="l"><div><label for="distillerie">Distillerie / marque</label><input id="distillerie"></div><div><label for="pays">Pays / région</label><input id="pays"></div></div>
+<div class="l"><div><label for="type">Type</label><input id="type" list="types"></div><div><label for="age">Âge</label><input id="age" inputmode="numeric"></div><div><label for="degre">Degré</label><input id="degre" inputmode="decimal"></div></div>
+<datalist id="types"><option>Single malt<option>Blended<option>Bourbon<option>Rye<option>Single grain</datalist>
+<label for="description">Description</label><textarea id="description" rows="4" maxlength="5000" placeholder="Infos de l'étiquette : fût, lot, volume, mise en bouteille…"></textarea>
+<label for="code_barres">Code-barres</label><input id="code_barres" inputmode="numeric">
+<label for="lien_whiskybase">Lien Whiskybase</label><div class="l"><input id="lien_whiskybase" type="url" placeholder="Colle le lien ici"><button type="button" class="f" id="bwb">Ouvrir</button></div>
+<p class="aide">« Ouvrir » lance la recherche du nom sur Whiskybase. Colle ensuite le lien de la fiche : le nom se remplit s'il est vide.</p>
+<div class="l bas"><button type="button" data-ferme>Annuler</button><button class="p">Enregistrer</button></div>
+<button type="button" id="bsup" style="width:100%;margin-top:8px">Supprimer ce whisky</button></form></dialog>
+
+<dialog id="scan"><h2>Vise le code-barres</h2><video id="cam" playsinline muted></video><button id="bstop" class="bas" style="width:100%">Annuler</button></dialog>
+
+<dialog id="reg"><form id="fr"><h2>Liaison Google Sheet</h2>
+<label for="url">Adresse de l'Apps Script (finit par /exec)</label><input id="url" type="url">
+<label for="code">Code secret (celui de Code.gs)</label><input id="code" type="password" autocomplete="off">
+<p class="aide" id="rinfo" role="status"></p>
+<div class="l bas"><button type="button" data-ferme>Fermer</button><button class="p">Enregistrer et tester</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i);
+const CH=['nom','distillerie','pays','type','age','degre','commentaire','description','code_barres','lien_whiskybase'];
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('whisky_'+k))??d}catch(e){return d}};
+const ecrire=(k,v)=>{try{localStorage.setItem('whisky_'+k,JSON.stringify(v));return true}catch(e){alert("Mémoire du téléphone pleine : la dernière modification n'est pas gardée.");return false}};
+let items=lire('items',[]),attente=lire('attente',[]),conf=lire('conf',{url:'',code:''}),filtre=0,tab='oui',web=null,cur=null,flux=null,encours=false;
+const T={oui:'Goûtés',non:'Je voudrais',web:'Trouver'};
+// Les anciens avis cœur / beurk deviennent 3 et 1 étoiles
+const note=w=>({coeur:3,beurk:1})[w.avis]||+w.avis||0;
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const vivants=()=>items.filter(w=>w.supprime!='oui');
+
+const BOUT='<svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M9 3h6v5H9zM9.5 8v6c0 4-5 4-5 9v20a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V23c0-5-5-5-5-9V8M4.5 27h15v11h-15"/></svg>';
+function carte(w,note,clic){const b=el('button','w'),pl=el('span','pl');
+  if(/^(data:image\/|https:\/\/)/.test(w.photo||'')){const i=el('img');i.src=w.photo;i.alt='';i.loading='lazy';i.onerror=()=>pl.innerHTML=BOUT;pl.append(i)}else pl.innerHTML=BOUT;
+  const n=el('span','n',w.nom);n.append(el('small','',[w.distillerie,w.pays,w.age&&w.age+' ans',w.volume].filter(Boolean).join(' · ')));
+  b.append(pl);if(note!=null){const e=el('span','e','★'.repeat(note));if(note)e.setAttribute('aria-label',note+' étoile(s) sur 3');b.append(e)}b.append(n);b.onclick=clic;return b}
+function vide(t,btn,f){const p=el('p','vide',t);if(btn){const b=el('button','p',btn);b.onclick=f;p.append(b)}return p}
+function dessine(){
+  const v=vivants(),liste=k=>v.filter(w=>(w.goute=='oui')==(k=='oui')),q=$('q').value.trim();
+  $('tabs').replaceChildren(...Object.entries(T).map(([k,n])=>{const b=el('button');b.append(n);if(k!='web')b.append(el('b','',liste(k).length));b.setAttribute('aria-pressed',k==tab);b.onclick=()=>{tab=k;dessine();if(k=='web')$('q').focus()};return b}));
+  $('q').placeholder=tab=='web'?'Nom du whisky, sur internet':'Chercher dans ma liste';
+  $('bq').hidden=$('zweb').hidden=tab!='web';$('filtres').hidden=tab!='oui';
+  if(tab=='web'){$('liste').replaceChildren(...(web||[]).map(p=>{const w=fiche(p),d=deja(p.code);return carte(w,null,()=>ouvre(d||null,d?null:w))}));return}
+  $('filtres').replaceChildren(...[0,3,2,1].map(k=>{const b=el('button',k==filtre?'actif':'',(k?'★'.repeat(k):'Tous')+' ('+liste('oui').filter(w=>!k||note(w)==k).length+')');b.onclick=()=>{filtre=k;dessine()};return b}));
+  const mots=norm(q).split(/\s+/).filter(Boolean);
+  const l=liste(tab).filter(w=>tab!='oui'||!filtre||note(w)==filtre).filter(w=>{const t=norm([w.nom,w.distillerie,w.pays,w.type,w.commentaire,w.description,w.code_barres].join(' '));return mots.every(m=>t.includes(m))}).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  $('liste').replaceChildren(...l.map(w=>carte(w,tab=='oui'?note(w):null,()=>ouvre(w))));
+  if(!l.length)$('liste').append(q?vide('« '+q+' » n\'est pas dans cette liste.','Chercher sur internet',()=>{tab='web';dessine();parNom()}):vide(filtre&&tab=='oui'?'Aucun whisky avec cette note.':'Rien ici pour le moment.','Trouver un whisky',()=>{tab='web';dessine();$('q').focus()}));
+}
+function etat(t){$('etat').textContent=t||(!conf.url?'Gardé sur ce téléphone seulement. Relie ton Google Sheet dans les réglages, en haut à droite.':attente.length?attente.length+' modification(s) à envoyer':'À jour avec le Google Sheet')}
+
+async function api(o,ms=10000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(conf.url,{method:'POST',body:JSON.stringify({...o,code:conf.code}),signal:c.signal});
+    let j;try{j=await r.json()}catch(e){if(e.name=='AbortError')throw e;throw Error("L'adresse ne renvoie pas une réponse valide. Vérifie le déploiement (accès : Tout le monde).")}
+    if(!j.ok)throw Object.assign(Error(j.erreur),{serveur:1});return j}
+  catch(e){if(e.name=='AbortError'||e instanceof TypeError)throw Error('Pas de réponse du réseau');throw e}
+  finally{clearTimeout(t)}
+}
+async function sync(){
+  if(!conf.url||encours)return;encours=true;etat('Synchronisation…');let err='';
+  try{const env=items.filter(w=>attente.includes(w.id)),v=Object.fromEntries(env.map(w=>[w.id,String(w.maj)]));
+    const j=await api({action:'sync',items:env});
+    attente=attente.filter(id=>{const w=items.find(x=>x.id==id);return w&&String(w.maj)!==v[id]});
+    const m=new Map(j.items.map(w=>[w.id,w]));
+    items.forEach(w=>{if(attente.includes(w.id))m.set(w.id,w)});
+    items=[...m.values()];ecrire('items',items);ecrire('attente',attente);dessine();
+  }catch(e){err=e.message}
+  encours=false;etat(err&&err+(attente.length?' · '+attente.length+' modification(s) à envoyer':''));
+  if(!err&&attente.length)sync();return err;
+}
+function garde(w){
+  const av=items;w.maj=String(Date.now());items=items.filter(x=>x.id!=w.id).concat(w);
+  if(!ecrire('items',items)){items=av;return false}
+  if(!attente.includes(w.id))attente.push(w.id);ecrire('attente',attente);dessine();etat();sync();return true;
+}
+function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
+  $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
+function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:tab=='non'?'non':'oui',avis:'',photo:'',date:'',supprime:'',...pre};
+  $('ftitre').textContent=w?'Modifier':'Nouveau whisky';$('bsup').hidden=!w;
+  CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
+for(const k of['goute','avis'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
+$('form').onsubmit=e=>{e.preventDefault();CH.forEach(c=>cur[c]=$(c).value.trim());if(!cur.nom)return $('nom').focus();
+  if(cur.goute!='oui'){cur.avis='';cur.date='';}else if(!cur.date)cur.date=new Date().toLocaleDateString('fr-FR');
+  delete cur.volume;if(garde(cur)){tab=cur.goute=='oui'?'oui':'non';filtre=0;$('q').value='';dessine();$('fiche').close()}};
+$('bsup').onclick=()=>{if(confirm('Supprimer « '+cur.nom+' » ?')){cur.supprime='oui';cur.photo='';if(garde(cur))$('fiche').close()}};
+document.querySelectorAll('[data-ferme]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+// Photo réduite pour tenir dans une cellule du Sheet
+$('bphoto').onclick=()=>$('fichier').click();$('bphotosup').onclick=()=>{cur.photo='';choix()};
+$('fichier').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const b=await createImageBitmap(f);let t=480,q=.75,d;
+    do{const s=Math.min(1,t/Math.max(b.width,b.height)),c=el('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);t*=.85;q=Math.max(.5,q-.05)}while(d.length>40000);
+    cur.photo=d;choix()}catch(x){alert("Cette image n'est pas lisible.")}};
+
+// Open Food Facts (base libre) : nom, marque, photo
+const OFF='https://world.openfoodfacts.org/',CHAMPS='code,product_name,brands,quantity,image_front_url,categories_tags';
+const deja=c=>c&&vivants().find(w=>w.code_barres==c);
+function fiche(p){const n=p.product_name||'',ms=(p.brands||'').split(',').map(x=>x.trim()).filter(Boolean),m=ms.find(x=>norm(n).includes(norm(x)))||ms[ms.length-1]||'',vol=/\d\s*(ml|cl|l)\b/i.test(p.quantity||'')?p.quantity:'',a=n.match(/(\d{1,2})\s*(ans|years?|yo\b)/i),c=(p.categories_tags||[]).join(' ');
+  return{nom:m&&!norm(n).includes(norm(m).split(' ')[0])?m+' '+n:n,distillerie:m,age:a?a[1]:'',type:/single-malt/.test(c)?'Single malt':/bourbon/.test(c)?'Bourbon':/blended/.test(c)?'Blended':'',
+    volume:vol,description:vol?'Volume : '+vol:'',code_barres:String(p.code||''),photo:/^https:\/\//.test(p.image_front_url||'')?p.image_front_url:''}}
+let tour=0;
+async function parNom(){const q=$('q').value.trim(),moi=++tour;if(q.length<2){$('info').textContent='Écris au moins deux lettres.';return}
+  web=[];dessine();$('info').textContent='Recherche de « '+q+' »…';let r;
+  try{
+    try{const x=await fetch(OFF+'cgi/search.pl?action=process&json=1&page_size=24&tagtype_0=categories&tag_contains_0=contains&tag_0=whisky&fields='+CHAMPS+'&search_terms='+encodeURIComponent(q),{signal:AbortSignal.timeout(12000)});
+      if(!x.ok)throw Error();r=(await x.json()).products||[]}
+    catch(e){if(!conf.url)throw Error('La base ne répond pas. Réessaie dans un moment.');r=(await api({action:'cherche',q},20000)).resultats}
+    if(moi!=tour)return;web=r.filter(p=>p.product_name);
+    $('info').textContent=web.length?web.length+' trouvé(s). Touche une bouteille pour l\'ajouter.':'Rien trouvé pour « '+q+' ». Essaie juste la marque, ou « À la main ».';dessine()
+  }catch(e){if(moi==tour)$('info').textContent=e.message}}
+$('fq').onsubmit=e=>{e.preventDefault();$('q').blur();if(tab=='web')parNom()};
+async function parCode(c){const d=deja(c),moi=++tour;if(d)return ouvre(d);
+  $('info').textContent='Recherche du code '+c+'…';
+  try{const r=await fetch(OFF+'api/v2/product/'+encodeURIComponent(c)+'.json?fields='+CHAMPS,{signal:AbortSignal.timeout(10000)}),j=r.status==404?{}:await r.json();if(moi!=tour)return;
+    if(j.product&&j.product.product_name){$('info').textContent='';ouvre(null,fiche({...j.product,code:c}))}
+    else{$('info').textContent='Bouteille inconnue de la base : saisis le nom, le code est gardé.';ouvre(null,{code_barres:c})}}
+  catch(e){if(moi==tour){$('info').textContent='Base injoignable : saisis le nom, le code est gardé.';ouvre(null,{code_barres:c})}}}
+
+// Scanner
+function stop(){flux&&flux.getTracks().forEach(t=>t.stop());flux=null;if($('scan').open)$('scan').close()}
+$('bstop').onclick=stop;$('scan').addEventListener('close',stop);
+$('bscan').onclick=async()=>{
+  if(!('BarcodeDetector'in window)){$('info').textContent='Scanner indisponible ici : ouvre la page avec Chrome sur Android, ou tape le code.';return}
+  try{const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});flux=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    $('cam').srcObject=flux;$('scan').showModal();await $('cam').play();
+    const f=flux;while(flux===f){const r=await det.detect($('cam')).catch(()=>[]);if(flux!==f)return;if(r.length){stop();parCode(r[0].rawValue);return}await new Promise(x=>setTimeout(x,200))}
+  }catch(e){stop();$('info').textContent="Appareil photo inaccessible : vérifie l'autorisation du navigateur."}};
+
+// Whiskybase : lien seulement, aucune lecture automatique du site
+const wb=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/(^|\.)whiskybase\.com$/.test(x.hostname)?x:null}catch(e){return null}};
+$('bwb').onclick=()=>{const u=wb($('lien_whiskybase').value.trim());window.open(u?u.href:'https://www.whiskybase.com/search?q='+encodeURIComponent($('nom').value.trim()),'_blank','noopener')};
+$('lien_whiskybase').oninput=e=>{const u=wb(e.target.value.trim()),m=u&&u.pathname.match(/\/whisky\/\d+\/([^/]+)/);
+  if(m&&!$('nom').value.trim())$('nom').value=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase())};
+
+$('plus').onclick=()=>ouvre();$('q').oninput=dessine;
+$('breg').onclick=()=>{$('url').value=conf.url;$('code').value=conf.code;$('rinfo').textContent='';$('reg').showModal()};
+$('fr').onsubmit=async e=>{e.preventDefault();const n={url:$('url').value.trim(),code:$('code').value.trim()};
+  if(n.url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(n.url)){$('rinfo').textContent="L'adresse doit commencer par https://script.google.com/ et finir par /exec.";return}
+  if(n.url!=conf.url){attente=items.map(w=>w.id);ecrire('attente',attente)}
+  conf=n;ecrire('conf',conf);if(!conf.url){etat();$('reg').close();return}
+  $('rinfo').textContent='Test en cours…';const err=await sync();$('rinfo').textContent=err||'Liaison réussie.'};
+addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+dessine();etat();sync();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script></body></html>
