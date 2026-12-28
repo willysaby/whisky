@@ -189,7 +189,7 @@ function garde(w){
 function choix(){if(cur.avis)cur.avis=String(note(cur));for(const k of['goute','avis'])for(const b of $(k).children){const on=cur[k]==b.dataset.v;b.classList.toggle('actif',on);b.setAttribute('aria-pressed',on)}
   $('zavis').hidden=cur.goute!='oui';$('fphoto').hidden=$('bphotosup').hidden=!cur.photo;if(cur.photo)$('fphoto').src=cur.photo}
 function ouvre(w,pre){cur=w?{...w}:{id:crypto.randomUUID(),goute:liste0,avis:'',photo:'',date:'',supprime:'',...pre};
-  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('alien').textContent='';$('autres').replaceChildren();$('bcode').hidden=$('bautres').hidden=!cur.code_barres;delete cur.avert;$('bsup').hidden=!w;
+  $('ftitre').textContent=w?'Modifier la fiche':'Nouveau whisky';$('avert').textContent=(pre&&pre.avert)||'';$('alien').textContent='';$('autres').replaceChildren();$('bcode').hidden=$('bautres').hidden=!cur.code_barres;delete cur.avert;delete cur.faible;$('bsup').hidden=!w;
   CH.forEach(c=>$(c).value=cur[c]||'');choix();$('fiche').showModal();$('fiche').scrollTop=0}
 for(const k of['goute','avis'])$(k).onclick=e=>{const c=e.target.closest('[data-v]'),v=c&&c.dataset.v;if(v){cur[k]=k=='avis'&&cur[k]==v?'':v;choix()}};
 $('form').onsubmit=e=>{e.preventDefault();CH.forEach(c=>cur[c]=$(c).value.trim());if(!cur.nom)return $('nom').focus();
@@ -208,11 +208,12 @@ $('fichier').onchange=$('appareil').onchange=async e=>{const f=e.target.files[0]
 // Open Food Facts (base libre) : nom, marque, photo
 const OFF='https://world.openfoodfacts.org/',CHAMPS='code,product_name,brands,quantity,image_front_url,categories_tags';
 // Fiches vides ou fausses dans la base, complétées ici
-const CONNUS={'4970860880080':{nom:'Hatozaki Pure Malt',distillerie:'Hatozaki',pays:'Japon',type:'Blended',degre:'46',description:'Assemblage 100 % malt de la distillerie Kaikyo, vieilli en fûts de bourbon, de xérès et de chêne mizunara. Volume : 70 cl'},
+const CONNUS={'4250826901869':{nom:'Slyrs Classic Bavarian Single Malt',distillerie:'Slyrs',pays:'Allemagne',type:'Single malt',degre:'43',description:'Single malt bavarois de la distillerie Slyrs, au bord du lac de Schliersee, vieilli en fûts neufs de chêne américain. Volume : 70 cl',photo:'https://cdn.shopify.com/s/files/1/1052/9737/9666/files/4147255381_fda613db-647b-4748-b9b9-2154553bc65b.jpg?v=1771924277'},
+  '4970860880080':{nom:'Hatozaki Pure Malt',distillerie:'Hatozaki',pays:'Japon',type:'Blended',degre:'46',description:'Assemblage 100 % malt de la distillerie Kaikyo, vieilli en fûts de bourbon, de xérès et de chêne mizunara. Volume : 70 cl'},
   '4954621004724':{nom:'Matsui The Daisen Mizunara Cask',distillerie:'Matsui',pays:'Japon',type:'Blended',degre:'40',description:'Blended japonais affiné en fûts de chêne japonais mizunara. Volume : 70 cl',photo:'https://cdn.shopify.com/s/files/1/0892/8028/2967/files/matsui_daisn_mizunara.jpg?v=1744271522'},
   '4904230035725':{nom:'Nikka Coffey Malt',distillerie:'Nikka',pays:'Japon',degre:'45',description:'Volume : 70 cl',photo:'https://images.openfoodfacts.org/images/products/392/387/403/5725/front_en.9.400.jpg'},
   '4901903064099':{nom:'Togouchi Kiwami',distillerie:'Togouchi',pays:'Japon',type:'Blended',degre:'40',description:'Volume : 70 cl'}};
-const bidon=n=>!n||n.trim().length<2||/^(chargement|loading|unknown|inconnu|sans nom|test|produit|product)\b/i.test(n.trim());
+const bidon=n=>!n||n.trim().length<2||/^(chargement|loading|unknown|inconnu|sans nom|test|produit|product)\b/i.test(n.trim())||/^((single|pure|blended|scotch|malt|bourbon|japanese|japonais|the)\s*)*(whisk(e)?y|malt|bourbon|scotch)$/i.test(n.trim());
 // « Whisky NIKKA Coffey Malt 45% 70cl » → nom propre, degré, âge et volume
 function titre(t){const o={nom:t,degre:'',age:'',description:''};
   o.nom=o.nom.replace(/(\d{2}(?:[.,]\d+)?)\s*(?:%|°)(?:\s*vol\.?)?/i,(_,d)=>{o.degre=d;return' '}).replace(/(\d+(?:[.,]\d+)?)\s*(cl|ml|l)\b\.?/i,(m,n,u)=>{o.description='Volume : '+n+' '+u.toLowerCase();return' '});
@@ -221,7 +222,7 @@ function titre(t){const o={nom:t,degre:'',age:'',description:''};
   return o}
 const deja=c=>c&&vivants().find(w=>w.code_barres==c);
 function fiche(p){const n=bidon(p.product_name)?'':p.product_name,ms=[].concat(p.brands||'').join(',').split(',').map(x=>x.trim().replace(/^[a-z]{2}:/,'')).filter(Boolean),m=ms.find(x=>norm(n).includes(norm(x)))||(n?ms[ms.length-1]:ms[0])||'',vol=/\d\s*(ml|cl|l)\b/i.test(p.quantity||'')?p.quantity:'',a=n.match(/(\d{1,2})\s*(ans|years?|yo\b)/i),c=(p.categories_tags||[]).join(' ');
-  const o={nom:m&&!norm(n).includes(norm(m).split(' ')[0])?(m+' '+n).trim():n,distillerie:m,age:a?a[1]:'',type:/single-malt/.test(c)?'Single malt':/bourbon/.test(c)?'Bourbon':/blended/.test(c)?'Blended':'',
+  const o={faible:!n,nom:m&&!norm(n).includes(norm(m).split(' ')[0])?(m+' '+n).trim():n,distillerie:m,age:a?a[1]:'',type:/single-malt/.test(c)?'Single malt':/bourbon/.test(c)?'Bourbon':/blended/.test(c)?'Blended':'',
     volume:vol,description:vol?'Volume : '+vol:'',code_barres:String(p.code||''),photo:/^https:\/\//.test(p.image_front_url||'')?p.image_front_url:''},k=CONNUS[o.code_barres];
   return k?{...o,...k}:o}
 // Deuxième moteur de recherche de la même base, si le premier refuse
@@ -236,7 +237,7 @@ async function complete(f){const c=f.code_barres,moi=cur,a=$('avert');
   const photo=cur.photo,nom=$('nom').value;$('bautres').hidden=true;a.textContent='Je cherche dans les boutiques… (30 secondes au plus)';
   const g=await code2(c);if(cur!==moi||!$('fiche').open)return;
   $('bautres').hidden=false;if(!g){a.textContent=f.nom?'Les boutiques n\'ont rien de plus. Vérifie le nom.':'Aucune des boutiques interrogées ne connaît ce code. Appuie sur « Chercher sur le web » plus bas, ouvre la bonne boutique, puis Partager > Whiskys (ou copie son lien et colle-le ci-dessus).';return}
-  if(g.nom&&$('nom').value==nom&&(!nom||!f.distillerie))$('nom').value=g.nom;
+  if(g.nom&&$('nom').value==nom&&(!nom||!f.distillerie||f.faible))$('nom').value=g.nom;
   for(const k of CH)if(g[k]&&!$(k).value.trim())$(k).value=g[k];
   if(g.photo&&cur.photo==photo){cur.photo=g.photo;choix()}
   photosDe(g.photos,photo);
